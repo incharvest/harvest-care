@@ -75,6 +75,14 @@ jobs:
               } else {
                 const { data: created } = await github.rest.issues.create({ ...repo, title: TITLE, body });
                 core.notice(`異常を検知し、Issue #${created.number} を作成しました`);
+                // 担当者に割り当てる。Watch設定に関わらず通知が届くようにするため。
+                try {
+                  await github.rest.issues.addAssignees({
+                    ...repo, issue_number: created.number, assignees: [context.repo.owner],
+                  });
+                } catch (e) {
+                  core.warning(`担当者の割り当てに失敗しました（通知はWatch設定次第）: ${e.message}`);
+                }
               }
             } else if (existing) {
               await github.rest.issues.createComment({

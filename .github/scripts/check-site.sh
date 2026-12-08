@@ -7,6 +7,7 @@
 #   2. 消えたら困る文字（電話番号・送迎範囲など）が残っているか
 #   3. お問い合わせフォームの送信先が生きているか
 #   4. サイトマップに載せたURLがすべて開けるか
+#   5. 見覚えのない外部読み込みが混ざっていないか（改ざん検知）
 # を確かめる。
 #
 # 異常があれば monitor-ng という目印ファイルを作り、終了コード1で終わる。
@@ -105,6 +106,37 @@ else
     if [ "$code" = "200" ]; then ok "$u"; else fail "$u が開けません（HTTP $code）"; fi
   done
 fi
+
+say ""
+say "## 5. 見覚えのない外部読み込みが無いか（改ざん検知）"
+say ""
+# サイトが外部から読み込んでよいもの。ここに無いURLが出てきたら異常とみなす。
+#
+# ⚠️ ホームページに新しい外部サービス（動画の埋め込み、地図、解析タグなど）を
+#    足したときは、このリストにも追記すること。しないと毎日異常として通知される。
+ALLOW='https://cdnjs.cloudflare.com/ajax/libs/gsap/
+https://maps.google.com/maps?'
+
+found_bad=0
+for f in "$CACHE"/*; do
+  [ -s "$f" ] || continue
+  case "$f" in *sitemap.xml|*robots.txt) continue ;; esac
+  # src="http..." と、外部の .css 読み込みを拾う
+  urls=$(grep -o 'src="https\?://[^"]*"\|href="https\?://[^"]*\.css"' "$f" 2>/dev/null \
+         | sed 's/^[a-z]*="//; s/"$//' | sort -u)
+  for u in $urls; do
+    hit=0
+    while IFS= read -r allow; do
+      [ -z "$allow" ] && continue
+      case "$u" in "$allow"*) hit=1; break ;; esac
+    done <<< "$ALLOW"
+    if [ "$hit" -eq 0 ]; then
+      found_bad=1
+      fail "見覚えのない外部読み込み： $(basename "$f") → ${u:0:120}"
+    fi
+  done
+done
+[ "$found_bad" -eq 0 ] && ok "許可した読み込み（GSAP・Googleマップ）以外は見つかりませんでした"
 
 say ""
 if [ "$NG" -ne 0 ]; then
