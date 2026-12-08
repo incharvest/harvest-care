@@ -102,6 +102,7 @@ for page in dayservice.html resthome.html; do
   fi
 done
 
+say ""
 say "## 4. サイトマップに載せたURLがすべて開けるか"
 say ""
 urls=$(grep -o '<loc>[^<]*</loc>' "$CACHE/sitemap.xml" 2>/dev/null | sed 's/<[^>]*>//g')
