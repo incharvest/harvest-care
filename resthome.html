@@ -819,10 +819,7 @@
 
                     <div class="cta-box">
                         <h3 class="cta-box-title">メールでのお問い合わせ</h3>
-                        <form class="form" action="https://formsubmit.co/ltd.harvest.resthome@gmail.com" method="POST">
-                            <input type="hidden" name="_subject" value="【ハーベスト有料老人ホーム】ホームページからのお問い合わせ">
-                            <input type="hidden" name="_captcha" value="true">
-                            <input type="hidden" name="_next" value="thanks.html">
+                        <form class="form" action="mailto:ltd.harvest.resthome@gmail.com" method="post" enctype="text/plain" data-mailto-form data-mailto-subject="【ハーベスト有料老人ホーム】ホームページからのお問い合わせ">
 
                             <div class="form-row form-row--2">
                                 <div class="form-group">
@@ -869,6 +866,8 @@
 
                             <div class="form-actions">
                                 <button type="submit" class="btn btn-primary btn-block btn-lg">送信する</button>
+                        <p style="margin-top:1rem; font-size:0.85rem; line-height:1.9; opacity:0.85;">※ 送信ボタンを押すと、お使いのメールソフトが開きます。お急ぎの方・メールをお使いでない方は <a href="tel:0992969844" style="color:inherit; font-weight:700;">099-296-9844</a> へお電話ください。</p>
+                        <p id="form-notice" style="display:none; margin-top:1.2rem; padding:1rem 1.2rem; border:1px solid currentColor; border-radius:4px; font-size:0.9rem; line-height:1.9;">メールソフトを開きました。<strong>内容をご確認のうえ、お使いのメールソフトで送信してください。</strong><br>メールソフトが開かないときは、お手数ですが <a href="tel:0992969844" style="color:inherit; font-weight:700;">099-296-9844</a> までお電話ください。</p>
                             </div>
 
                             <p class="caption text-center mt-4 text-muted-light">
@@ -957,6 +956,53 @@
                 header.classList.add('header--transparent');
             }
         }, { passive: true });
+    </script>
+
+    <!-- ───────────────────────────────────────────────
+         お問い合わせフォーム：メールソフトを開いて送信する方式
+
+         2026-12-08、送信代行サービス(formsubmit.co)が停止していることが判明。
+         さらに受信側に承認メールすら届いておらず、
+         「送信できたように見えて一通も届かない」状態が続いていた。
+         外部サービスに依存すると、止まっても気づけず問い合わせを失うため、
+         利用者のメールソフトを開く方式に変更した。
+
+         将来Googleフォーム等へ移行する場合は、このスクリプトと
+         form タグの data-mailto-form 属性ごと差し替えること。
+         ─────────────────────────────────────────────── -->
+    <script>
+    (function () {
+        var form = document.querySelector('[data-mailto-form]');
+        if (!form) return;
+        var notice = document.getElementById('form-notice');
+
+        form.addEventListener('submit', function (e) {
+            e.preventDefault();
+            var val = function (n) {
+                var el = form.querySelector('[name="' + n + '"]');
+                var v = el && el.value ? String(el.value).trim() : '';
+                return v || '（未記入）';
+            };
+            var body = [
+                'お名前　　：' + val('name'),
+                '電話番号　：' + val('tel'),
+                'メール　　：' + val('email'),
+                'お問い合わせ種別：' + val('inquiry-type'),
+                '',
+                '【お問い合わせ内容】',
+                val('message'),
+                '',
+                '----------------------------------------',
+                'ハーベストのホームページから送信'
+            ].join('\n');
+
+            window.location.href = 'mailto:' + 'ltd.harvest.resthome@gmail.com'
+                + '?subject=' + encodeURIComponent(form.getAttribute('data-mailto-subject') || 'ホームページからのお問い合わせ')
+                + '&body=' + encodeURIComponent(body);
+
+            if (notice) notice.style.display = 'block';
+        });
+    })();
     </script>
 </body>
 </html>

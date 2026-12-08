@@ -5,7 +5,7 @@
 # 公開中のサイトに外から実際にアクセスして、
 #   1. 各ページが表示できるか
 #   2. 消えたら困る文字（電話番号・送迎範囲など）が残っているか
-#   3. お問い合わせフォームの送信先が生きているか
+#   3. お問い合わせフォームが正しい送信方式のままか
 #   4. サイトマップに載せたURLがすべて開けるか
 #   5. 見覚えのない外部読み込みが混ざっていないか（改ざん検知）
 # を確かめる。
@@ -18,7 +18,6 @@
 set -uo pipefail
 
 BASE="https://incharvest.github.io/harvest-care"
-FORM_HOST="https://formsubmit.co/"
 REPORT="monitor-report.md"
 CACHE="$(mktemp -d)"
 trap 'rm -rf "$CACHE"' EXIT
@@ -85,16 +84,24 @@ recruit.html|採用情報|見出し
 CHECKS
 
 say ""
-say "## 3. お問い合わせフォームの送信先"
+say "## 3. お問い合わせフォームが正しい送信方式か"
 say ""
-code=$(curl -sS -o /dev/null -w '%{http_code}' --max-time 30 "$FORM_HOST" 2>/dev/null || echo 000)
-if [ "$code" -ge 200 ] && [ "$code" -lt 400 ]; then
-  ok "formsubmit.co は応答しています（HTTP $code）"
-else
-  fail "formsubmit.co が応答しません（HTTP $code）→ お問い合わせが届いていない可能性があります"
-fi
+# 2026-12-08、外部の送信代行(formsubmit.co)が停止し、問い合わせが届いていなかった。
+# 外部サービスに依存しない「メールソフトを開く」方式に変更したので、
+# それが生きていること／外部サービスに戻っていないことを毎日確かめる。
+for page in dayservice.html resthome.html; do
+  f=$(cachefile "$page")
+  if [ ! -s "$f" ]; then
+    fail "$page を取得できていないため、フォームを確認できません"
+  elif ! grep -qF 'action="mailto:ltd.harvest.resthome@gmail.com"' "$f"; then
+    fail "$page のフォームの送信先が変わっています（問い合わせが届かなくなる恐れ）"
+  elif grep -qF 'formsubmit.co/' "$f"; then
+    fail "$page が停止中の formsubmit.co を再び使っています"
+  else
+    ok "$page のフォームはメールソフトを開く方式です"
+  fi
+done
 
-say ""
 say "## 4. サイトマップに載せたURLがすべて開けるか"
 say ""
 urls=$(grep -o '<loc>[^<]*</loc>' "$CACHE/sitemap.xml" 2>/dev/null | sed 's/<[^>]*>//g')
