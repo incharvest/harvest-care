@@ -1,0 +1,94 @@
+name: ホームページ監視
+
+# 公開中のサイトに毎日アクセスして、壊れていないかを確かめます。
+# 異常を見つけたら GitHub の Issue（課題）を自動で立てます。
+#   → Issue が立つと、リポジトリをWatchしている人にメールが届きます。
+#   → 直ったことを確認すると、自動でコメントを付けて閉じます。
+#
+# ⚠️ 定期実行は main ブランチに統合して初めて動きます（GitHubの仕様）。
+# ⚠️ 60日間このリポジトリに変更が無いと、GitHubが定期実行を自動停止します。
+#    停止前にGitHubから警告メールが届くので、その時は下の「Run workflow」を
+#    一度押すか、何かコミットすれば再開します。
+#
+# 今すぐ試したいとき:
+#   GitHubの Actions タブ → 「ホームページ監視」→ Run workflow
+
+on:
+  schedule:
+    - cron: '17 23 * * *'   # 毎日 日本時間 8:17
+  workflow_dispatch:         # 手動実行用
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: "monitor"
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: リポジトリを取得
+        uses: actions/checkout@v4
+
+      - name: サイトを点検
+        id: check
+        continue-on-error: true
+        run: bash .github/scripts/check-site.sh
+
+      - name: 結果に応じてIssueを作成・更新・クローズ
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const fs = require('fs');
+            const MARK = '<!-- site-monitor -->';
+            const TITLE = '🔴 ホームページ監視：異常を検知しました';
+            const ng = fs.existsSync('monitor-ng');
+            const report = fs.existsSync('monitor-report.md')
+              ? fs.readFileSync('monitor-report.md', 'utf8')
+              : '（点検結果を読み取れませんでした）';
+            const now = new Date().toLocaleString('ja-JP', { timeZone: 'Asia/Tokyo' });
+            const runUrl = `${context.serverUrl}/${context.repo.owner}/${context.repo.repo}/actions/runs/${context.runId}`;
+            const repo = { owner: context.repo.owner, repo: context.repo.repo };
+
+            const { data: issues } = await github.rest.issues.listForRepo({
+              ...repo, state: 'open', per_page: 100,
+            });
+            const existing = issues.find(i => !i.pull_request && (i.body || '').includes(MARK));
+
+            const body = [
+              MARK, '',
+              `**点検日時：${now}**`, '',
+              report, '',
+              '---', '',
+              `[実行ログを見る](${runUrl})`, '',
+              '> このIssueは `.github/workflows/monitor.yml` が自動で作成・更新しています。',
+              '> 直ったことを確認すると自動で閉じます。手で閉じても構いません。',
+            ].join('\n');
+
+            if (ng) {
+              if (existing) {
+                await github.rest.issues.update({ ...repo, issue_number: existing.number, body });
+                core.notice(`異常が続いています。Issue #${existing.number} を更新しました（通知は出ません）`);
+              } else {
+                const { data: created } = await github.rest.issues.create({ ...repo, title: TITLE, body });
+                core.notice(`異常を検知し、Issue #${created.number} を作成しました`);
+              }
+            } else if (existing) {
+              await github.rest.issues.createComment({
+                ...repo, issue_number: existing.number,
+                body: `✅ **復旧を確認しました**（${now}）\n\n${report}`,
+              });
+              await github.rest.issues.update({ ...repo, issue_number: existing.number, state: 'closed' });
+              core.notice(`復旧したので Issue #${existing.number} を閉じました`);
+            } else {
+              core.notice('異常はありません');
+            }
+
+      - name: 異常があればこのジョブも失敗にする
+        if: steps.check.outcome == 'failure'
+        run: |
+          echo "点検で異常が見つかりました。Issueを確認してください。"
+          exit 1

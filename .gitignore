@@ -46,3 +46,7 @@ Thumbs.db
 *.log
 .vscode/
 .idea/
+
+# 監視スクリプトが実行時に作る一時ファイル
+monitor-report.md
+monitor-ng
