@@ -449,37 +449,89 @@
         }
 
         /* 機能訓練機器の写真（2026-12-09 追加）
-           2枚は壁の色が違うため、横に並べず縦に分けて載せる */
+           2枚は壁の色が違うため、横に並べず縦に分けて載せる。
+           パソコンでは上の写真と同じ大きさの枠に収め、右に見出しを置く */
         .rehab-equipment {
-            margin-top: 1.4rem;
+            margin-top: 0.6rem;
             display: flex;
             flex-direction: column;
-            gap: 1.2rem;
+            gap: 0.6rem;
         }
 
         .rehab-equipment figure {
             margin: 0;
-        }
-
-        .rehab-equipment figcaption {
-            font-size: 0.85rem;
-            font-weight: 600;
-            color: var(--color-primary);
-            margin-bottom: 0.5rem;
-            padding-left: 0.6rem;
-            border-left: 3px solid var(--color-primary);
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0.6rem;
+            align-items: center;
         }
 
         .rehab-equipment img {
             display: block;
             width: 100%;
-            max-width: 300px;
             height: auto;
-            aspect-ratio: 3 / 4;
+            aspect-ratio: 4 / 3;
             object-fit: cover;
             border-radius: var(--radius-small);
             border: 1px solid var(--color-border);
             cursor: zoom-in;
+            grid-column: 1;
+            grid-row: 1;
+        }
+
+        .rehab-equipment img.rehab-equipment__lowfreq { object-position: 50% 12%; }
+        .rehab-equipment img.rehab-equipment__interferential { object-position: 50% 55%; }
+
+        .rehab-equipment figcaption {
+            grid-column: 2;
+            grid-row: 1;
+            font-size: 0.85rem;
+            font-weight: 600;
+            line-height: 1.7;
+            color: var(--color-primary);
+            padding-left: 0.6rem;
+            border-left: 3px solid var(--color-primary);
+        }
+
+        /* パソコン：同じ行の「入浴について」の写真を、カードの高さいっぱいに広げて空白を作らない */
+        @media (min-width: 769px) {
+            .service-details-grid .detail-card:has(.bath-photo-grid) {
+                display: flex;
+                flex-direction: column;
+            }
+
+            .service-details-grid .bath-photo-grid {
+                flex: 1;
+                grid-auto-rows: 1fr;
+            }
+
+            .service-details-grid .bath-photo-grid img {
+                height: 100%;
+                aspect-ratio: auto;
+            }
+        }
+
+        /* スマホ：機器の写真は縦長のまま大きく見せる */
+        @media (max-width: 768px) {
+            .rehab-equipment {
+                margin-top: 1.4rem;
+                gap: 1.2rem;
+            }
+
+            .rehab-equipment figure {
+                display: flex;
+                flex-direction: column;
+                align-items: stretch;
+                gap: 0.5rem;
+            }
+
+            .rehab-equipment img {
+                aspect-ratio: 3 / 4;
+                max-width: 300px;
+            }
+
+            .rehab-equipment img.rehab-equipment__lowfreq,
+            .rehab-equipment img.rehab-equipment__interferential { object-position: 50% 50%; }
         }
 
         .photo-placeholder-grid {
@@ -1507,11 +1559,11 @@
                     <div class="rehab-equipment">
                         <figure>
                             <figcaption>経穴（ツボ）刺激を用いた機能訓練</figcaption>
-                            <img src="images/rehab/equipment-lowfreq.jpg" alt="経穴（ツボ）刺激を用いた機能訓練に使う機器。経穴への電気刺激で筋緊張の緩和・血流改善を促す機能訓練に活用" loading="lazy" decoding="async" width="1200" height="1600" srcset="images/rehab/equipment-lowfreq-sm.jpg 360w, images/rehab/equipment-lowfreq.jpg 1200w" sizes="(max-width: 768px) 80vw, 300px">
+                            <img class="rehab-equipment__lowfreq" src="images/rehab/equipment-lowfreq.jpg" alt="経穴（ツボ）刺激を用いた機能訓練に使う機器。経穴への電気刺激で筋緊張の緩和・血流改善を促す機能訓練に活用" loading="lazy" decoding="async" width="1200" height="1600" srcset="images/rehab/equipment-lowfreq-sm.jpg 360w, images/rehab/equipment-lowfreq.jpg 1200w" sizes="(max-width: 768px) 80vw, 210px">
                         </figure>
                         <figure>
                             <figcaption>電気刺激を用いた機能訓練機器</figcaption>
-                            <img src="images/rehab/equipment-interferential.jpg" alt="電気刺激を用いた機能訓練機器。2つの異なる周波数の電流を交差させ、深部の筋肉まで刺激する機能訓練に活用" loading="lazy" decoding="async" width="1200" height="1600" srcset="images/rehab/equipment-interferential-sm.jpg 360w, images/rehab/equipment-interferential.jpg 1200w" sizes="(max-width: 768px) 80vw, 300px">
+                            <img class="rehab-equipment__interferential" src="images/rehab/equipment-interferential.jpg" alt="電気刺激を用いた機能訓練機器。2つの異なる周波数の電流を交差させ、深部の筋肉まで刺激する機能訓練に活用" loading="lazy" decoding="async" width="1200" height="1600" srcset="images/rehab/equipment-interferential-sm.jpg 360w, images/rehab/equipment-interferential.jpg 1200w" sizes="(max-width: 768px) 80vw, 210px">
                         </figure>
                     </div>
                 </div>
