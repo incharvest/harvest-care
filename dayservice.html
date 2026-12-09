@@ -1157,6 +1157,71 @@
             }
         }
 
+        /* 物療機器の写真（2026-12-09 追加）
+           2枚は壁の色が違うため、横に並べず縦に分けて載せる */
+        .equipment-photos {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+            max-width: 880px;
+            margin: 0 auto 3.5rem;
+        }
+
+        .equipment-photo {
+            display: grid;
+            grid-template-columns: 300px 1fr;
+            gap: 2rem;
+            align-items: center;
+            background: var(--color-white);
+            border: 1px solid var(--color-border);
+            padding: 1.5rem;
+            margin: 0;
+        }
+
+        .equipment-photo img {
+            display: block;
+            width: 100%;
+            height: auto;
+            aspect-ratio: 3 / 4;
+            object-fit: cover;
+        }
+
+        .equipment-photo__title {
+            font-family: var(--font-display);
+            font-size: 1.3rem;
+            color: var(--color-primary);
+            letter-spacing: 0.08em;
+            font-weight: 600;
+            margin: 0 0 0.4rem;
+        }
+
+        .equipment-photo__model {
+            font-size: 0.75rem;
+            color: var(--color-accent-dark);
+            letter-spacing: 0.08em;
+            margin: 0 0 1rem;
+        }
+
+        .equipment-photo__text {
+            font-size: 0.9rem;
+            color: var(--color-text-light);
+            line-height: 1.9;
+            margin: 0;
+        }
+
+        @media (max-width: 600px) {
+            .equipment-photo {
+                grid-template-columns: 1fr;
+                gap: 1.2rem;
+                padding: 1.2rem;
+            }
+
+            .equipment-photo img {
+                max-width: 320px;
+                margin: 0 auto;
+            }
+        }
+
         /* 一日の流れ */
         .daily-flow {
             background: var(--color-cream-dark);
@@ -3716,6 +3781,24 @@
                 ハーベストでは、機能訓練補助機器から運動器具まで多彩なリハビリ機器を完備。<br>
                 お一人おひとりのお身体の状態に合わせた最適な機能訓練をご提供いたします。
             </p>
+            <div class="equipment-photos">
+                <figure class="equipment-photo">
+                    <img src="images/rehab/equipment-lowfreq.jpg" srcset="images/rehab/equipment-lowfreq-sm.jpg 360w, images/rehab/equipment-lowfreq.jpg 1200w" sizes="(max-width: 600px) 320px, 300px" width="1200" height="1600" alt="低周波治療器 Pulsecure KR-215。電極から弱い電流を流して筋肉を刺激し、こわばりをほぐす機能訓練の補助に使う機器" loading="lazy" decoding="async">
+                    <figcaption>
+                        <h3 class="equipment-photo__title">低周波治療器</h3>
+                        <p class="equipment-photo__model">Pulsecure KR-215</p>
+                        <p class="equipment-photo__text">肌に当てた電極から弱い電流を流し、筋肉に心地よい刺激を与える機器です。肩や腰のこわばりをほぐすなど、機能訓練の補助として使っています。</p>
+                    </figcaption>
+                </figure>
+                <figure class="equipment-photo">
+                    <img src="images/rehab/equipment-interferential.jpg" srcset="images/rehab/equipment-interferential-sm.jpg 360w, images/rehab/equipment-interferential.jpg 1200w" sizes="(max-width: 600px) 320px, 300px" width="1200" height="1600" alt="干渉波治療器 Super Techtron HP400。周波数の異なる2つの電流を体の中で交差させ、深い部分の筋肉に刺激を届ける機能訓練の補助に使う機器" loading="lazy" decoding="async">
+                    <figcaption>
+                        <h3 class="equipment-photo__title">干渉波治療器</h3>
+                        <p class="equipment-photo__model">Super Techtron HP400</p>
+                        <p class="equipment-photo__text">周波数の異なる2つの電流を体の中で交差させ、深い部分の筋肉まで刺激を届ける機器です。吸着カップを肌に当てて使い、機能訓練の補助として活用しています。</p>
+                    </figcaption>
+                </figure>
+            </div>
             <div class="equipment-grid">
                 <div class="equipment-card">
                     <div class="equipment-icon">
