@@ -1238,7 +1238,6 @@
             .material-btn { flex: 1 1 auto; justify-content: center; }
         }
     </style>
-    <link rel="preload" as="image" href="assets/photos/real-dayservice-hero.jpg" fetchpriority="high">
 </head>
 <body data-theme="care">
     <div class="scroll-progress" aria-hidden="true"><div class="scroll-progress__bar"></div></div>
@@ -1353,7 +1352,7 @@
                 <img src="assets/photos/real-bedroom-wide.jpg" alt="ゆとりある居室の様子" loading="lazy" decoding="async">
             </div>
             <div class="photo-mosaic__item photo-mosaic__item--c">
-                <img src="assets/photos/real-dayservice-hero.jpg" alt="スタッフと利用者の温かいひととき" loading="eager" decoding="async" fetchpriority="high">
+                <img src="assets/photos/real-dayservice-hero.jpg" alt="スタッフと利用者の温かいひととき" loading="lazy" decoding="async">
             </div>
             <div class="photo-mosaic__item photo-mosaic__item--d">
                 <img src="assets/photos/real-dining-detail.jpg" alt="食卓まわりの落ち着いた風景" loading="lazy" decoding="async">
@@ -1937,6 +1936,23 @@
     <span id="lightbox-close">&times;</span>
     <img id="lightbox-img" src="" alt="">
 </div>
+
+<script>
+    /* 写真の読み込みに失敗したら1回だけ読み直す（2026-12-09 iPhoneで「?」表示が出たため） */
+    (function () {
+        function retry(img) {
+            if (img.dataset.retried || !img.getAttribute('src')) return;
+            img.dataset.retried = '1';
+            img.removeAttribute('srcset');
+            img.src = img.getAttribute('src').split('?')[0] + '?r=' + Date.now();
+        }
+        document.querySelectorAll('img').forEach(function (img) {
+            if (img.id === 'lightbox-img') return;
+            img.addEventListener('error', function () { retry(img); });
+            if (img.complete && img.naturalWidth === 0 && img.getAttribute('src')) retry(img);
+        });
+    })();
+</script>
 
 <script>
     const lightbox = document.getElementById('lightbox');
