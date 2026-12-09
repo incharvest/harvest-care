@@ -448,6 +448,40 @@
             opacity: 0.85;
         }
 
+        /* 機能訓練機器の写真（2026-12-09 追加）
+           2枚は壁の色が違うため、横に並べず縦に分けて載せる */
+        .rehab-equipment {
+            margin-top: 1.4rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1.2rem;
+        }
+
+        .rehab-equipment figure {
+            margin: 0;
+        }
+
+        .rehab-equipment figcaption {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--color-primary);
+            margin-bottom: 0.5rem;
+            padding-left: 0.6rem;
+            border-left: 3px solid var(--color-primary);
+        }
+
+        .rehab-equipment img {
+            display: block;
+            width: 100%;
+            max-width: 300px;
+            height: auto;
+            aspect-ratio: 3 / 4;
+            object-fit: cover;
+            border-radius: var(--radius-small);
+            border: 1px solid var(--color-border);
+            cursor: zoom-in;
+        }
+
         .photo-placeholder-grid {
             display: grid;
             grid-template-columns: 1fr 1fr;
@@ -1470,6 +1504,16 @@
                         <img src="images/rehab/rehab-3.jpg" alt="ドクターメドマー（足全体エアマッサージ）使用シーン" loading="lazy" decoding="async" srcset="images/rehab/rehab-3-sm.jpg 360w, images/rehab/rehab-3.jpg 1200w" sizes="(max-width: 768px) 45vw, 210px">
                         <img src="images/rehab/rehab-4.jpg" alt="フットマッサージャーによる足裏ケア" loading="lazy" decoding="async" srcset="images/rehab/rehab-4-sm.jpg 360w, images/rehab/rehab-4.jpg 1200w" sizes="(max-width: 768px) 45vw, 210px">
                     </div>
+                    <div class="rehab-equipment">
+                        <figure>
+                            <figcaption>経穴（ツボ）刺激を用いた機能訓練</figcaption>
+                            <img src="images/rehab/equipment-lowfreq.jpg" alt="経穴（ツボ）刺激を用いた機能訓練に使う機器。経穴への電気刺激で筋緊張の緩和・血流改善を促す機能訓練に活用" loading="lazy" decoding="async" width="1200" height="1600" srcset="images/rehab/equipment-lowfreq-sm.jpg 360w, images/rehab/equipment-lowfreq.jpg 1200w" sizes="(max-width: 768px) 80vw, 300px">
+                        </figure>
+                        <figure>
+                            <figcaption>電気刺激を用いた機能訓練機器</figcaption>
+                            <img src="images/rehab/equipment-interferential.jpg" alt="電気刺激を用いた機能訓練機器。2つの異なる周波数の電流を交差させ、深部の筋肉まで刺激する機能訓練に活用" loading="lazy" decoding="async" width="1200" height="1600" srcset="images/rehab/equipment-interferential-sm.jpg 360w, images/rehab/equipment-interferential.jpg 1200w" sizes="(max-width: 768px) 80vw, 300px">
+                        </figure>
+                    </div>
                 </div>
 
                 <!-- トイレ -->
@@ -1846,7 +1890,7 @@
     const lightbox = document.getElementById('lightbox');
     const lightboxImg = document.getElementById('lightbox-img');
 
-    document.querySelectorAll('.bath-photo-grid img, .toilet-photo-grid img, .rehab-photo-grid img, .meal-photo-grid img').forEach(img => {
+    document.querySelectorAll('.bath-photo-grid img, .toilet-photo-grid img, .rehab-photo-grid img, .rehab-equipment img, .meal-photo-grid img').forEach(img => {
         img.addEventListener('click', () => {
             lightboxImg.src = img.src;
             lightboxImg.alt = img.alt;
