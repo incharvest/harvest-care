@@ -62,6 +62,13 @@
     <!-- Design System CSS -->
     <link rel="stylesheet" href="design-system/harvest.css">
     <link rel="stylesheet" href="design-system/pages/resthome.css">
+    <style>
+        .form-hp { position: absolute !important; left: -9999px !important; width: 1px; height: 1px; overflow: hidden; }
+        .contact-notice { margin-top: 1.2rem; padding: 1rem 1.2rem; border: 1px solid currentColor; border-radius: 4px; font-size: 0.9rem; line-height: 1.9; }
+        .contact-notice a { color: inherit; font-weight: 700; }
+        .contact-notice--error { border-width: 2px; }
+        .form-actions button:disabled { opacity: 0.6; cursor: wait; }
+    </style>
     <noscript><style>.reveal{opacity:1 !important;transform:none !important}</style></noscript>
     <link rel="preload" as="image" href="assets/photos/real-bedroom-hero.jpg" imagesrcset="assets/photos/real-bedroom-hero-sm.jpg 640w, assets/photos/real-bedroom-hero-md.jpg 960w, assets/photos/real-bedroom-hero.jpg 1200w" imagesizes="(max-width: 768px) 60vw, 566px" fetchpriority="high">
 </head>
@@ -820,39 +827,74 @@
 
                     <div class="cta-box">
                         <h3 class="cta-box-title">メールでのお問い合わせ</h3>
-                        <form class="form" action="mailto:ltd.harvest.resthome@gmail.com" method="post" enctype="text/plain" data-mailto-form data-mailto-subject="【ハーベスト有料老人ホーム】ホームページからのお問い合わせ">
+                        <form class="form" data-contact-form data-endpoint="" data-facility="有料老人ホーム" novalidate>
 
                             <div class="form-row form-row--2">
                                 <div class="form-group">
-                                    <label for="name" class="form-label form-label--light">お名前 <span class="badge badge--filled badge--xs">必須</span></label>
-                                    <input type="text" id="name" name="name" required class="form-input form-input--dark" placeholder="山田 太郎">
+                                    <label for="name" class="form-label form-label--light">ご相談者のお名前 <span class="badge badge--filled badge--xs">必須</span></label>
+                                    <input type="text" id="name" name="name" required autocomplete="name" class="form-input form-input--dark" placeholder="山田 花子">
+                                </div>
+                                <div class="form-group">
+                                    <label for="relation" class="form-label form-label--light">ご関係</label>
+                                    <select id="relation" name="relation" class="form-input form-input--dark form-select form-select--dark">
+                                        <option value="">選択してください</option>
+                                        <option value="ご本人">ご本人</option>
+                                        <option value="ご家族">ご家族</option>
+                                        <option value="ケアマネジャー">ケアマネジャー</option>
+                                        <option value="医療機関・相談機関">医療機関・相談機関</option>
+                                        <option value="その他">その他</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="form-row form-row--2">
+                                <div class="form-group">
+                                    <label for="target-name" class="form-label form-label--light">入居予定の方のお名前</label>
+                                    <input type="text" id="target-name" name="target-name" class="form-input form-input--dark" placeholder="山田 太郎">
+                                </div>
+                                <div class="form-group">
+                                    <label for="org" class="form-label form-label--light">事業所名・ご所属</label>
+                                    <input type="text" id="org" name="org" autocomplete="organization" class="form-input form-input--dark" placeholder="ケアマネジャー・医療機関の方">
+                                </div>
+                            </div>
+
+                            <div class="form-row form-row--2">
+                                <div class="form-group">
+                                    <label for="email" class="form-label form-label--light">メールアドレス <span class="badge badge--filled badge--xs">必須</span></label>
+                                    <input type="email" id="email" name="email" required autocomplete="email" class="form-input form-input--dark" placeholder="example@email.com">
                                 </div>
                                 <div class="form-group">
                                     <label for="tel" class="form-label form-label--light">電話番号 <span class="badge badge--filled badge--xs">必須</span></label>
-                                    <input type="tel" id="tel" name="tel" required class="form-input form-input--dark" placeholder="099-000-0000">
+                                    <input type="tel" id="tel" name="tel" required autocomplete="tel" class="form-input form-input--dark" placeholder="099-000-0000">
                                 </div>
                             </div>
 
-                            <div class="form-group">
-                                <label for="email" class="form-label form-label--light">メールアドレス</label>
-                                <input type="email" id="email" name="email" class="form-input form-input--dark" placeholder="example@email.com">
-                            </div>
-
-                            <div class="form-group">
-                                <label for="inquiry-type" class="form-label form-label--light">お問い合わせ種別</label>
-                                <select id="inquiry-type" name="inquiry-type" class="form-input form-input--dark form-select form-select--dark">
-                                    <option value="">選択してください</option>
-                                    <option value="見学希望">見学希望</option>
-                                    <option value="入居相談">入居相談</option>
-                                    <option value="料金について">料金について</option>
-                                    <option value="サービスについて">サービスについて</option>
-                                    <option value="その他">その他</option>
-                                </select>
+                            <div class="form-row form-row--2">
+                                <div class="form-group">
+                                    <label for="inquiry-type" class="form-label form-label--light">お問い合わせ種別</label>
+                                    <select id="inquiry-type" name="inquiry-type" class="form-input form-input--dark form-select form-select--dark">
+                                        <option value="">選択してください</option>
+                                        <option value="見学希望">見学希望</option>
+                                        <option value="入居相談">入居相談</option>
+                                        <option value="料金について">料金について</option>
+                                        <option value="サービスについて">サービスについて</option>
+                                        <option value="その他">その他</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="contact-time" class="form-label form-label--light">連絡のつきやすい時間帯</label>
+                                    <input type="text" id="contact-time" name="contact-time" class="form-input form-input--dark" placeholder="平日の午後 など">
+                                </div>
                             </div>
 
                             <div class="form-group">
                                 <label for="message" class="form-label form-label--light">お問い合わせ内容</label>
                                 <textarea id="message" name="message" rows="5" class="form-input form-input--dark form-textarea" placeholder="ご質問やご要望をご記入ください"></textarea>
+                            </div>
+
+                            <div class="form-group form-hp" aria-hidden="true">
+                                <label for="website">（入力しないでください）</label>
+                                <input type="text" id="website" name="website" tabindex="-1" autocomplete="off">
                             </div>
 
                             <div class="form-group">
@@ -867,13 +909,9 @@
 
                             <div class="form-actions">
                                 <button type="submit" class="btn btn-primary btn-block btn-lg">送信する</button>
-                        <p style="margin-top:1rem; font-size:0.85rem; line-height:1.9; opacity:0.85;">※ 送信ボタンを押すと、お使いのメールソフトが開きます。お急ぎの方・メールをお使いでない方は <a href="tel:0992969844" style="color:inherit; font-weight:700;">099-296-9844</a> へお電話ください。</p>
-                        <p id="form-notice" style="display:none; margin-top:1.2rem; padding:1rem 1.2rem; border:1px solid currentColor; border-radius:4px; font-size:0.9rem; line-height:1.9;">メールソフトを開きました。<strong>内容をご確認のうえ、お使いのメールソフトで送信してください。</strong><br>メールソフトが開かないときは、お手数ですが <a href="tel:0992969844" style="color:inherit; font-weight:700;">099-296-9844</a> までお電話ください。</p>
+                                <p class="contact-notice" data-contact-notice role="status" aria-live="polite" hidden></p>
+                                <p style="margin-top:1rem; font-size:0.85rem; line-height:1.9; opacity:0.85;">※ 送信ボタンを押すと、このページから直接送信されます（メールソフトは開きません）。お急ぎの方は <a href="tel:0992969844" style="color:inherit; font-weight:700;">099-296-9844</a> へお電話ください。</p>
                             </div>
-
-                            <p class="caption text-center mt-4 text-muted-light">
-                                ※ 送信後、確認メールが届かない場合はお電話にてご連絡ください。
-                            </p>
                         </form>
                     </div>
                 </div>
@@ -988,51 +1026,6 @@
         }, { passive: true });
     </script>
 
-    <!-- ───────────────────────────────────────────────
-         お問い合わせフォーム：メールソフトを開いて送信する方式
-
-         2026-12-08、送信代行サービス(formsubmit.co)が停止していることが判明。
-         さらに受信側に承認メールすら届いておらず、
-         「送信できたように見えて一通も届かない」状態が続いていた。
-         外部サービスに依存すると、止まっても気づけず問い合わせを失うため、
-         利用者のメールソフトを開く方式に変更した。
-
-         将来Googleフォーム等へ移行する場合は、このスクリプトと
-         form タグの data-mailto-form 属性ごと差し替えること。
-         ─────────────────────────────────────────────── -->
-    <script>
-    (function () {
-        var form = document.querySelector('[data-mailto-form]');
-        if (!form) return;
-        var notice = document.getElementById('form-notice');
-
-        form.addEventListener('submit', function (e) {
-            e.preventDefault();
-            var val = function (n) {
-                var el = form.querySelector('[name="' + n + '"]');
-                var v = el && el.value ? String(el.value).trim() : '';
-                return v || '（未記入）';
-            };
-            var body = [
-                'お名前　　：' + val('name'),
-                '電話番号　：' + val('tel'),
-                'メール　　：' + val('email'),
-                'お問い合わせ種別：' + val('inquiry-type'),
-                '',
-                '【お問い合わせ内容】',
-                val('message'),
-                '',
-                '----------------------------------------',
-                'ハーベストのホームページから送信'
-            ].join('\n');
-
-            window.location.href = 'mailto:' + 'ltd.harvest.resthome@gmail.com'
-                + '?subject=' + encodeURIComponent(form.getAttribute('data-mailto-subject') || 'ホームページからのお問い合わせ')
-                + '&body=' + encodeURIComponent(body);
-
-            if (notice) notice.style.display = 'block';
-        });
-    })();
-    </script>
+    <script src="assets/js/contact-form.js" defer></script>
 </body>
 </html>

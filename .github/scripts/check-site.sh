@@ -84,21 +84,37 @@ recruit.html|採用情報|見出し
 CHECKS
 
 say ""
-say "## 3. お問い合わせフォームが正しい送信方式か"
+say "## 3. お問い合わせフォームが送信できる状態か"
 say ""
-# 2026-12-08、外部の送信代行(formsubmit.co)が停止し、問い合わせが届いていなかった。
-# 外部サービスに依存しない「メールソフトを開く」方式に変更したので、
-# それが生きていること／外部サービスに戻っていないことを毎日確かめる。
+# 2026-12-08 formsubmit.co が停止し、問い合わせが届いていなかった。
+# 2026-12-11 メールソフトを開く方式（mailto）もやめ、Google Apps Script で受ける方式にした。
+# ここでは毎日、①フォームの送信先が設定されているか ②受付が動いているか
+# ③入力チェックが通るか（test=1：メールは送らない）を実際に確かめる。
 for page in dayservice.html resthome.html; do
   f=$(cachefile "$page")
   if [ ! -s "$f" ]; then
-    fail "$page を取得できていないため、フォームを確認できません"
-  elif ! grep -qF 'action="mailto:ltd.harvest.resthome@gmail.com"' "$f"; then
-    fail "$page のフォームの送信先が変わっています（問い合わせが届かなくなる恐れ）"
-  elif grep -qF 'formsubmit.co/' "$f"; then
-    fail "$page が停止中の formsubmit.co を再び使っています"
+    fail "$page を取得できていないため、フォームを確認できません"; continue
+  fi
+  if grep -qF 'formsubmit.co/' "$f"; then
+    fail "$page が停止中の formsubmit.co を再び使っています"; continue
+  fi
+  ep=$(grep -o 'data-contact-form data-endpoint="[^"]*"' "$f" | head -1 | sed 's/.*data-endpoint="//; s/"$//')
+  case "$ep" in
+    https://script.google.com/macros/s/*/exec) ;;
+    *) fail "$page のフォームに送信先が設定されていません（送信できない状態）"; continue ;;
+  esac
+  ping=$(curl -sSL --max-time 30 "$ep" 2>/dev/null || true)
+  if ! printf '%s' "$ping" | grep -q '"ok":true'; then
+    fail "$page のフォームの受付（Google Apps Script）が応答しません"; continue
+  fi
+  res=$(curl -sSL --max-time 30 "$ep" \
+        --data-urlencode "test=1" --data-urlencode "name=監視bot" --data-urlencode "tel=099-296-9844" \
+        --data-urlencode "email=monitor@example.com" --data-urlencode "privacy-agree=on" \
+        --data-urlencode "elapsed=10" 2>/dev/null || true)
+  if printf '%s' "$res" | grep -q '"test":true'; then
+    ok "$page のフォームは送信できる状態です（受付の残り送信枠：$(printf '%s' "$ping" | grep -o '"remaining":[0-9]*' | cut -d: -f2) 通/日）"
   else
-    ok "$page のフォームはメールソフトを開く方式です"
+    fail "$page のフォームの受付が入力を受け付けません（応答：${res:0:120}）"
   fi
 done
 

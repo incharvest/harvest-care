@@ -2128,6 +2128,16 @@
             letter-spacing: 0.1em;
         }
 
+        /* お問い合わせフォーム（2026-12-11） */
+        .form-hp { position: absolute !important; left: -9999px !important; width: 1px; height: 1px; overflow: hidden; }
+        .form-privacy { font-size: 0.8rem; line-height: 1.8; opacity: 0.85; margin: 0.5rem 0 0.8rem; }
+        .form-agree { display: flex; gap: 0.5rem; align-items: center; font-size: 0.9rem; margin-bottom: 1.4rem; cursor: pointer; }
+        .form-agree input { width: 1.1rem; height: 1.1rem; }
+        .submit-btn:disabled { opacity: 0.6; cursor: wait; }
+        .contact-notice { margin-top: 1.2rem; padding: 1rem 1.2rem; border: 1px solid currentColor; border-radius: 4px; font-size: 0.9rem; line-height: 1.9; }
+        .contact-notice a { color: inherit; font-weight: 700; }
+        .contact-notice--error { border-width: 2px; }
+
         .contact-form-wrap {
             width: 100%;
         }
@@ -2157,7 +2167,8 @@
             letter-spacing: 0.05em;
         }
 
-        .form-group .required {
+        .form-group .required,
+        .form-agree .required {
             background: var(--color-accent);
             color: var(--color-primary);
             font-size: 0.65rem;
@@ -4034,8 +4045,13 @@
                         <li><span class="label">介助体制</span><span class="value">スタッフがサポート</span></li>
                         <li><span class="label">プライバシー</span><span class="value">個別対応で安心</span></li>
                         <li><span class="label">設備</span><span class="value">手すり・滑り止め完備</span></li>
+                        <li><span class="label">福祉用具</span><span class="value">バスボード・取っ手付き浴槽</span></li>
+                        <li><span class="label">浴槽</span><span class="value">湯船に浸かる入浴に対応</span></li>
+                        <li><span class="label">入浴回数</span><span class="value">週1〜2回（ご希望に応じて）</span></li>
+                        <li><span class="label">算定加算</span><span class="value">入浴介助加算（Ⅰ）</span></li>
                     </ul>
                     <p class="detail-note">お体の状態に合わせて安全に入浴いただけます<br>必要な場合はスタッフ2名で対応</p>
+                    <p class="detail-note">脳梗塞などで麻痺がある方も、職員2名でバスボードを使用して、湯船にゆっくり浸かっていただけます。<br>シャワーだけで済ませず、ご自宅のお風呂のように温まっていただけることを大切にしています。</p>
                 </div>
 
                 <!-- 食事について -->
@@ -4690,39 +4706,75 @@
 
                 <div class="contact-form-wrap">
                     <p class="contact-label">メールでのお問い合わせ</p>
-                    <form class="contact-form" action="mailto:ltd.harvest.resthome@gmail.com" method="post" enctype="text/plain" data-mailto-form data-mailto-subject="【ハーベスト】ホームページからのお問い合わせ">
+                    <form class="contact-form" data-contact-form data-endpoint="" data-facility="デイサービス" novalidate>
                         <div class="form-row">
                             <div class="form-group">
-                                <label for="name">お名前 <span class="required">必須</span></label>
-                                <input type="text" id="name" name="name" required placeholder="山田 太郎">
+                                <label for="name">ご相談者のお名前 <span class="required">必須</span></label>
+                                <input type="text" id="name" name="name" required autocomplete="name" placeholder="山田 花子">
+                            </div>
+                            <div class="form-group">
+                                <label for="relation">ご関係</label>
+                                <select id="relation" name="relation">
+                                    <option value="">選択してください</option>
+                                    <option value="ご本人">ご本人</option>
+                                    <option value="ご家族">ご家族</option>
+                                    <option value="ケアマネジャー">ケアマネジャー</option>
+                                    <option value="医療機関・相談機関">医療機関・相談機関</option>
+                                    <option value="その他">その他</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="target-name">ご利用予定の方のお名前</label>
+                                <input type="text" id="target-name" name="target-name" placeholder="山田 太郎">
+                            </div>
+                            <div class="form-group">
+                                <label for="org">事業所名・ご所属</label>
+                                <input type="text" id="org" name="org" autocomplete="organization" placeholder="ケアマネジャー・医療機関の方">
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="email">メールアドレス <span class="required">必須</span></label>
+                                <input type="email" id="email" name="email" required autocomplete="email" placeholder="example@email.com">
                             </div>
                             <div class="form-group">
                                 <label for="tel">電話番号 <span class="required">必須</span></label>
-                                <input type="tel" id="tel" name="tel" required placeholder="099-000-0000">
+                                <input type="tel" id="tel" name="tel" required autocomplete="tel" placeholder="099-000-0000">
                             </div>
                         </div>
-                        <div class="form-group">
-                            <label for="email">メールアドレス</label>
-                            <input type="email" id="email" name="email" placeholder="example@email.com">
-                        </div>
-                        <div class="form-group">
-                            <label for="inquiry-type">お問い合わせ種別</label>
-                            <select id="inquiry-type" name="inquiry-type">
-                                <option value="">選択してください</option>
-                                <option value="見学希望">見学希望</option>
-                                <option value="体験利用希望">体験利用希望</option>
-                                <option value="料金について">料金について</option>
-                                <option value="サービスについて">サービスについて</option>
-                                <option value="その他">その他</option>
-                            </select>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="inquiry-type">お問い合わせ種別</label>
+                                <select id="inquiry-type" name="inquiry-type">
+                                    <option value="">選択してください</option>
+                                    <option value="見学希望">見学希望</option>
+                                    <option value="体験利用希望">体験利用希望</option>
+                                    <option value="利用のご相談">利用のご相談</option>
+                                    <option value="料金について">料金について</option>
+                                    <option value="サービスについて">サービスについて</option>
+                                    <option value="その他">その他</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="contact-time">連絡のつきやすい時間帯</label>
+                                <input type="text" id="contact-time" name="contact-time" placeholder="平日の午後 など">
+                            </div>
                         </div>
                         <div class="form-group">
                             <label for="message">お問い合わせ内容</label>
                             <textarea id="message" name="message" rows="5" placeholder="ご質問やご要望をご記入ください"></textarea>
                         </div>
+                        <div class="form-group form-hp" aria-hidden="true">
+                            <label for="website">（入力しないでください）</label>
+                            <input type="text" id="website" name="website" tabindex="-1" autocomplete="off">
+                        </div>
+                        <p class="form-privacy">ご入力いただいた個人情報は、お問い合わせへの回答およびご連絡のためにのみ利用し、ご本人の同意なく第三者に提供することはございません。</p>
+                        <label class="form-agree"><input type="checkbox" name="privacy-agree" required> 個人情報の取り扱いに同意する <span class="required">必須</span></label>
                         <button type="submit" class="submit-btn">送信する</button>
-                        <p style="margin-top:1rem; font-size:0.85rem; line-height:1.9; opacity:0.85;">※ 送信ボタンを押すと、お使いのメールソフトが開きます。お急ぎの方・メールをお使いでない方は <a href="tel:0992969844" style="color:inherit; font-weight:700;">099-296-9844</a> へお電話ください。</p>
-                        <p id="form-notice" style="display:none; margin-top:1.2rem; padding:1rem 1.2rem; border:1px solid currentColor; border-radius:4px; font-size:0.9rem; line-height:1.9;">メールソフトを開きました。<strong>内容をご確認のうえ、お使いのメールソフトで送信してください。</strong><br>メールソフトが開かないときは、お手数ですが <a href="tel:0992969844" style="color:inherit; font-weight:700;">099-296-9844</a> までお電話ください。</p>
+                        <p class="contact-notice" data-contact-notice role="status" aria-live="polite" hidden></p>
+                        <p style="margin-top:1rem; font-size:0.85rem; line-height:1.9; opacity:0.85;">※ 送信ボタンを押すと、このページから直接送信されます（メールソフトは開きません）。お急ぎの方は <a href="tel:0992969844" style="color:inherit; font-weight:700;">099-296-9844</a> へお電話ください。</p>
                     </form>
                     <p class="form-note">※ 送信後、確認メールが届かない場合はお電話にてご連絡ください。</p>
                 </div>
@@ -4811,51 +4863,6 @@
         })();
     </script>
 
-    <!-- ───────────────────────────────────────────────
-         お問い合わせフォーム：メールソフトを開いて送信する方式
-
-         2026-12-08、送信代行サービス(formsubmit.co)が停止していることが判明。
-         さらに受信側に承認メールすら届いておらず、
-         「送信できたように見えて一通も届かない」状態が続いていた。
-         外部サービスに依存すると、止まっても気づけず問い合わせを失うため、
-         利用者のメールソフトを開く方式に変更した。
-
-         将来Googleフォーム等へ移行する場合は、このスクリプトと
-         form タグの data-mailto-form 属性ごと差し替えること。
-         ─────────────────────────────────────────────── -->
-    <script>
-    (function () {
-        var form = document.querySelector('[data-mailto-form]');
-        if (!form) return;
-        var notice = document.getElementById('form-notice');
-
-        form.addEventListener('submit', function (e) {
-            e.preventDefault();
-            var val = function (n) {
-                var el = form.querySelector('[name="' + n + '"]');
-                var v = el && el.value ? String(el.value).trim() : '';
-                return v || '（未記入）';
-            };
-            var body = [
-                'お名前　　：' + val('name'),
-                '電話番号　：' + val('tel'),
-                'メール　　：' + val('email'),
-                'お問い合わせ種別：' + val('inquiry-type'),
-                '',
-                '【お問い合わせ内容】',
-                val('message'),
-                '',
-                '----------------------------------------',
-                'ハーベストのホームページから送信'
-            ].join('\n');
-
-            window.location.href = 'mailto:' + 'ltd.harvest.resthome@gmail.com'
-                + '?subject=' + encodeURIComponent(form.getAttribute('data-mailto-subject') || 'ホームページからのお問い合わせ')
-                + '&body=' + encodeURIComponent(body);
-
-            if (notice) notice.style.display = 'block';
-        });
-    })();
-    </script>
+    <script src="assets/js/contact-form.js" defer></script>
 </body>
 </html>
