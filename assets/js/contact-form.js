@@ -8,6 +8,8 @@
  *   - ご相談者には受付確認メールが自動で届く
  * スクリプト本体：docs/お問い合わせフォーム/Code.gs
  *
+ * data-compose="ラベル" を付けた欄は本文の先頭に「■ラベル：値」としてまとめて送る（採用の応募フォームで使用）。
+ *
  * 使い方：<form data-contact-form data-endpoint="https://script.google.com/macros/s/…/exec" data-facility="デイサービス">
  * data-endpoint が空のあいだは、送信ボタンを押すと電話での連絡をお願いする案内を出す
  * （メールソフトは開かない）。
@@ -61,6 +63,21 @@
           if ((el.type === 'checkbox' || el.type === 'radio') && !el.checked) return;
           data.append(el.name, String(el.value || '').trim());
         });
+        // data-compose="ラベル" の欄（name なし）は、本文の先頭に「■ラベル：値」としてまとめる。
+        // 受付スクリプト（Code.gs）を作り直さずに、ページごとの項目（採用の職種・資格など）を届けるため。
+        var composed = [], order = [], groups = {};
+        Array.prototype.forEach.call(form.querySelectorAll('[data-compose]'), function (el) {
+          var label = el.getAttribute('data-compose');
+          if ((el.type === 'checkbox' || el.type === 'radio') && !el.checked) { if (!groups[label]) { groups[label] = []; order.push(label); } return; }
+          var v = String(el.value || '').trim();
+          if (!groups[label]) { groups[label] = []; order.push(label); }
+          if (v) groups[label].push(v);
+        });
+        order.forEach(function (label) { composed.push('■ ' + label + '：' + (groups[label].length ? groups[label].join('、') : '（未記入）')); });
+        if (composed.length) {
+          var msg = data.get('message') || '';
+          data.set('message', composed.join('\n') + (msg ? '\n\n' + msg : ''));
+        }
         data.append('facility', form.getAttribute('data-facility') || '');
         data.append('page', location.pathname.split('/').pop() || 'index.html');
         data.append('elapsed', String(Math.round((Date.now() - startedAt) / 1000)));

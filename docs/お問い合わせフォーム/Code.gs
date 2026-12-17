@@ -55,6 +55,8 @@ function doPost(e) {
       return json_({ ok: false, error: '入力：送信が集中しています。恐れ入りますがお電話ください' });
     }
 
+    var isRecruit = (f.facility === '採用');  // recruit.html の応募フォーム（2026-12-17〜）
+
     var subject = '【ホームページ' + (f.facility ? '・' + f.facility : '') + '】' +
       (f.type || 'お問い合わせ') + '：' + f.name + '様' + (f.relation ? '（' + f.relation + '）' : '');
 
@@ -64,8 +66,10 @@ function doPost(e) {
       '',
       '■ ご相談者のお名前　：' + f.name,
       '■ ご関係　　　　　　：' + (f.relation || '（未記入）'),
+    ].concat(isRecruit ? [] : [
       '■ 事業所名・ご所属　：' + (f.org || '（未記入）'),
-      '■ ご利用を考えている方：' + (f.target || '（未記入）'),
+      '■ ご利用を考えている方：' + (f.target || '（未記入）')
+    ]).concat([
       '■ 電話番号　　　　　：' + f.tel,
       '■ メールアドレス　　：' + f.email,
       '■ 連絡しやすい時間帯：' + (f.time || '（未記入）'),
@@ -76,7 +80,7 @@ function doPost(e) {
       '',
       '----------------------------------------',
       '送信元ページ：' + f.page + '　受付日時：' + Utilities.formatDate(new Date(), 'Asia/Tokyo', 'yyyy-MM-dd HH:mm')
-    ].join('\n');
+    ]).join('\n');
 
     MailApp.sendEmail({
       to: TO,
@@ -99,8 +103,8 @@ function doPost(e) {
         'お急ぎの場合は、お電話（' + TEL + '）でもお気軽にどうぞ。',
         '',
         '――――――――――――',
-        'お問い合わせ種別：' + (f.type || '（未記入）'),
-        'ご利用を考えている方：' + (f.target || '（未記入）'),
+        (isRecruit ? 'ご希望：' : 'お問い合わせ種別：') + (f.type || '（未記入）'),
+      ].concat(isRecruit ? [] : ['ご利用を考えている方：' + (f.target || '（未記入）')]).concat([
         '',
         f.message || '（内容の記入なし）',
         '――――――――――――',
@@ -111,7 +115,7 @@ function doPost(e) {
         '住宅型有料老人ホーム ハーベスト',
         '〒891-0113 鹿児島県鹿児島市東谷山2丁目40番15号',
         'TEL ' + TEL
-      ].join('\n')
+      ]).join('\n')
     });
 
     return json_({ ok: true });

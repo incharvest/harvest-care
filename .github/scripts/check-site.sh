@@ -90,7 +90,7 @@ say ""
 # 2026-12-11 メールソフトを開く方式（mailto）もやめ、Google Apps Script で受ける方式にした。
 # ここでは毎日、①フォームの送信先が設定されているか ②受付が動いているか
 # ③入力チェックが通るか（test=1：メールは送らない）を実際に確かめる。
-for page in dayservice.html resthome.html; do
+for page in dayservice.html resthome.html recruit.html; do
   f=$(cachefile "$page")
   if [ ! -s "$f" ]; then
     fail "$page を取得できていないため、フォームを確認できません"; continue

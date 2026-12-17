@@ -3237,6 +3237,15 @@
         body.hbm-open {
             overflow: hidden;
         }
+
+        /* 2026-12-17 スマホ：括弧や語の途中で改行しない／入力欄は16px以上（iPhoneで入力時に画面が拡大して横にずれるのを防ぐ） */
+        .nw { white-space: nowrap; }
+        .form-agree .required { flex-shrink: 0; white-space: nowrap; }
+        @media (max-width: 768px) {
+            form[data-contact-form] input:not([type="checkbox"]):not([type="radio"]),
+            form[data-contact-form] select,
+            form[data-contact-form] textarea { font-size: 16px; }
+        }
     </style>
     <link rel="preload" as="image" href="assets/photos/real-dayservice-hero.jpg" fetchpriority="high">
 </head>
@@ -4047,7 +4056,7 @@
                         <li><span class="label">設備</span><span class="value">手すり・滑り止め完備</span></li>
                         <li><span class="label">福祉用具</span><span class="value">バスボード・取っ手付き浴槽</span></li>
                         <li><span class="label">浴槽</span><span class="value">湯船に浸かる入浴に対応</span></li>
-                        <li><span class="label">入浴回数</span><span class="value">週1〜2回（ご希望に応じて）</span></li>
+                        <li><span class="label">入浴回数</span><span class="value">週1〜2回<span class="nw">（ご希望に応じて）</span></span></li>
                         <li><span class="label">算定加算</span><span class="value">入浴介助加算（Ⅰ）</span></li>
                     </ul>
                     <p class="detail-note">お体の状態に合わせて安全に入浴いただけます<br>必要な場合はスタッフ2名で対応</p>
@@ -4460,7 +4469,7 @@
                         <div class="testimonial-author">
                             <div class="testimonial-avatar">A</div>
                             <div class="testimonial-info">
-                                <p class="testimonial-name">A様のご家族（80代男性のご家族）</p>
+                                <p class="testimonial-name">A様のご家族<span class="nw">（80代男性のご家族）</span></p>
                                 <p class="testimonial-relation">ご家族様</p>
                             </div>
                         </div>
@@ -4476,7 +4485,7 @@
                         <div class="testimonial-author">
                             <div class="testimonial-avatar">B</div>
                             <div class="testimonial-info">
-                                <p class="testimonial-name">B様（70代女性）</p>
+                                <p class="testimonial-name">B様<span class="nw">（70代女性）</span></p>
                                 <p class="testimonial-relation">ご利用者様・要介護2</p>
                             </div>
                         </div>
@@ -4488,7 +4497,7 @@
                         <div class="testimonial-author">
                             <div class="testimonial-avatar">C</div>
                             <div class="testimonial-info">
-                                <p class="testimonial-name">C様のご家族（80代女性のご家族）</p>
+                                <p class="testimonial-name">C様のご家族<span class="nw">（80代女性のご家族）</span></p>
                                 <p class="testimonial-relation">ご家族様</p>
                             </div>
                         </div>
@@ -4500,7 +4509,7 @@
                         <div class="testimonial-author">
                             <div class="testimonial-avatar">D</div>
                             <div class="testimonial-info">
-                                <p class="testimonial-name">D様（60代男性）</p>
+                                <p class="testimonial-name">D様<span class="nw">（60代男性）</span></p>
                                 <p class="testimonial-relation">ご利用者様・要介護3</p>
                             </div>
                         </div>
@@ -4513,7 +4522,7 @@
                         <div class="testimonial-author">
                             <div class="testimonial-avatar">E</div>
                             <div class="testimonial-info">
-                                <p class="testimonial-name">E様のご家族（80代女性のご家族）</p>
+                                <p class="testimonial-name">E様のご家族<span class="nw">（80代女性のご家族）</span></p>
                                 <p class="testimonial-relation">ご家族様</p>
                             </div>
                         </div>
@@ -4526,7 +4535,7 @@
                         <div class="testimonial-author">
                             <div class="testimonial-avatar">F</div>
                             <div class="testimonial-info">
-                                <p class="testimonial-name">F様のご家族（80代男性のご家族）</p>
+                                <p class="testimonial-name">F様のご家族<span class="nw">（80代男性のご家族）</span></p>
                                 <p class="testimonial-relation">ご家族様</p>
                             </div>
                         </div>
@@ -4539,7 +4548,7 @@
                         <div class="testimonial-author">
                             <div class="testimonial-avatar">G</div>
                             <div class="testimonial-info">
-                                <p class="testimonial-name">G様（80代女性）</p>
+                                <p class="testimonial-name">G様<span class="nw">（80代女性）</span></p>
                                 <p class="testimonial-relation">ご利用者様・要介護2</p>
                             </div>
                         </div>
@@ -4771,7 +4780,7 @@
                             <input type="text" id="website" name="website" tabindex="-1" autocomplete="off">
                         </div>
                         <p class="form-privacy">ご入力いただいた個人情報は、お問い合わせへの回答およびご連絡のためにのみ利用し、ご本人の同意なく第三者に提供することはございません。</p>
-                        <label class="form-agree"><input type="checkbox" name="privacy-agree" required> 個人情報の取り扱いに同意する <span class="required">必須</span></label>
+                        <label class="form-agree"><input type="checkbox" name="privacy-agree" required> <span>個人情報の取り扱いに<span class="nw">同意する</span></span> <span class="required">必須</span></label>
                         <button type="submit" class="submit-btn">送信する</button>
                         <p class="contact-notice" data-contact-notice role="status" aria-live="polite" hidden></p>
                         <p style="margin-top:1rem; font-size:0.85rem; line-height:1.9; opacity:0.85;">※ 送信ボタンを押すと、このページから直接送信されます（メールソフトは開きません）。お急ぎの方は <a href="tel:0992969844" style="color:inherit; font-weight:700;">099-296-9844</a> へお電話ください。</p>

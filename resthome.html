@@ -68,6 +68,13 @@
         .contact-notice a { color: inherit; font-weight: 700; }
         .contact-notice--error { border-width: 2px; }
         .form-actions button:disabled { opacity: 0.6; cursor: wait; }
+        /* 2026-12-17 iPhoneで入力時に画面が拡大して横にずれるのを防ぐ（16px未満だと自動で拡大される） */
+        @media (max-width: 768px) {
+            form[data-contact-form] input:not([type="checkbox"]):not([type="radio"]),
+            form[data-contact-form] select,
+            form[data-contact-form] textarea { font-size: 16px; }
+        }
+        .form-label--checkbox .badge { white-space: nowrap; }
     </style>
     <noscript><style>.reveal{opacity:1 !important;transform:none !important}</style></noscript>
     <link rel="preload" as="image" href="assets/photos/real-bedroom-hero.jpg" imagesrcset="assets/photos/real-bedroom-hero-sm.jpg 640w, assets/photos/real-bedroom-hero-md.jpg 960w, assets/photos/real-bedroom-hero.jpg 1200w" imagesizes="(max-width: 768px) 60vw, 566px" fetchpriority="high">

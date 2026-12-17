@@ -48,6 +48,7 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
     <script src="assets/js/harvest.js" defer></script>
+    <script src="assets/js/contact-form.js" defer></script>
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%23847669'/%3E%3Cg transform='translate(16,17)'%3E%3Cpath d='M0-9Q2-1 0 10' fill='none' stroke='%23f0e8df' stroke-width='1.5' stroke-linecap='round'/%3E%3Cellipse cx='-3' cy='-6' rx='2' ry='4' fill='%23f0e8df' transform='rotate(-25-3-6)'/%3E%3Cellipse cx='-4' cy='-1' rx='2' ry='3' fill='%23f0e8df' transform='rotate(-20-4-1)'/%3E%3Cellipse cx='3' cy='-6' rx='2' ry='4' fill='%23f0e8df' transform='rotate(25 3-6)'/%3E%3Cellipse cx='4' cy='-1' rx='2' ry='3' fill='%23f0e8df' transform='rotate(20 4-1)'/%3E%3C/g%3E%3C/svg%3E">
     <style>
         :root {
@@ -872,6 +873,35 @@
                 display: none;
             }
         }
+
+        /* 応募フォーム（2026-12-17〜。送信先はお問い合わせフォームと同じ Apps Script） */
+        .nw { white-space: nowrap; }
+        .entry-form { max-width: 800px; margin: 3rem auto 0; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.15); padding: 2.5rem; text-align: left; color: var(--color-white); scroll-margin-top: 90px; }
+        .entry-form__title { font-family: var(--font-display); font-size: 1.3rem; text-align: center; margin-bottom: 0.6rem; }
+        .entry-form__lead { text-align: center; font-size: 0.85rem; color: rgba(255,255,255,0.75); margin-bottom: 2rem; }
+        .entry-field { margin-bottom: 1.4rem; }
+        .entry-label { display: block; font-size: 0.88rem; margin-bottom: 0.5rem; }
+        .entry-req, .entry-opt { display: inline-block; white-space: nowrap; font-size: 0.7rem; padding: 1px 6px; margin-left: 0.4rem; vertical-align: middle; letter-spacing: 0; }
+        .entry-req { background: var(--color-accent); color: var(--color-white); }
+        .entry-opt { border: 1px solid rgba(255,255,255,0.4); color: rgba(255,255,255,0.75); }
+        .entry-form input[type="text"], .entry-form input[type="tel"], .entry-form input[type="email"], .entry-form select, .entry-form textarea {
+            width: 100%; box-sizing: border-box; font-size: 16px; padding: 0.8rem 0.9rem; border: 1px solid rgba(255,255,255,0.3); background: rgba(255,255,255,0.95); color: #333; border-radius: 2px; font-family: inherit;
+        }
+        .entry-choices { display: flex; flex-direction: column; gap: 0.5rem; }
+        .entry-choices--wrap { flex-direction: row; flex-wrap: wrap; }
+        .entry-chip { display: inline-flex; align-items: center; gap: 0.45rem; padding: 0.55rem 0.8rem; border: 1px solid rgba(255,255,255,0.3); font-size: 0.88rem; cursor: pointer; }
+        .entry-chip input { width: 1.1rem; height: 1.1rem; margin: 0; flex-shrink: 0; accent-color: var(--color-accent); }
+        .entry-hp { position: absolute !important; left: -9999px !important; width: 1px; height: 1px; overflow: hidden; }
+        .entry-privacy { font-size: 0.78rem; color: rgba(255,255,255,0.7); margin: 0.5rem 0 0.8rem; line-height: 1.8; }
+        .entry-agree { display: flex; align-items: center; gap: 0.5rem; font-size: 0.88rem; margin-bottom: 1.5rem; cursor: pointer; }
+        .entry-agree input { width: 1.1rem; height: 1.1rem; flex-shrink: 0; accent-color: var(--color-accent); }
+        .entry-submit { display: block; width: 100%; border: none; cursor: pointer; font-family: inherit; font-size: 1rem; }
+        .entry-submit:disabled { opacity: 0.6; cursor: wait; }
+        .entry-foot { font-size: 0.75rem; color: rgba(255,255,255,0.55); margin-top: 1rem; }
+        .entry-form .contact-notice { margin-top: 1.2rem; padding: 1rem 1.2rem; border: 1px solid currentColor; font-size: 0.9rem; line-height: 1.9; }
+        .entry-form .contact-notice a { color: inherit; font-weight: 700; }
+        .entry-form .contact-notice--error { border-width: 2px; }
+        @media (max-width: 768px) { .entry-form { padding: 1.6rem 1.1rem; } }
     </style>
     <link rel="preload" as="image" href="assets/photos/real-harvest-entrance.jpg" fetchpriority="high">
 </head>
@@ -1341,11 +1371,95 @@
                     <p class="apply-note">受付時間：8:30〜17:30（日曜除く）<br>「採用の件で」とお伝えください</p>
                 </div>
                 <div class="apply-method">
-                    <p class="apply-method-title">メールでのお問い合わせ</p>
-                    <a href="mailto:ltd.harvest.resthome@gmail.com?subject=採用に関するお問い合わせ" class="apply-btn">応募する</a>
-                    <p class="apply-note" style="margin-top: 1rem;">24時間受付中</p>
+                    <p class="apply-method-title">フォームでのご応募</p>
+                    <a href="#entry-form" class="apply-btn">応募フォームへ</a>
+                    <p class="apply-note" style="margin-top: 1rem;">職種を選んで、2〜3分で送れます（24時間受付）</p>
                 </div>
             </div>
+
+            <form class="entry-form" id="entry-form" data-contact-form data-endpoint="https://script.google.com/macros/s/AKfycbxno4c6uRldvaP2R1tHHk6GCIi5poSItBL2p7OSemDpDAiLJbVfKRBWUFN_op3Zmh85AQ/exec" data-facility="採用" novalidate>
+                <h3 class="entry-form__title">応募フォーム</h3>
+                <p class="entry-form__lead">履歴書は不要です。送信後、担当者から面接・見学の日程についてご連絡します。</p>
+                <input type="hidden" name="relation" value="求職者">
+
+                <div class="entry-field">
+                    <p class="entry-label">ご希望 <span class="entry-req">必須</span></p>
+                    <div class="entry-choices">
+                        <label class="entry-chip"><input type="radio" name="inquiry-type" value="応募" required checked> 応募したい</label>
+                        <label class="entry-chip"><input type="radio" name="inquiry-type" value="見学・話を聞きたい"> まずは見学・話を聞きたい</label>
+                    </div>
+                </div>
+
+                <div class="entry-field">
+                    <label class="entry-label" for="entry-job">希望する職種 <span class="entry-req">必須</span></label>
+                    <select id="entry-job" data-compose="希望する職種" required>
+                                <option value="">選択してください</option>
+                                <option value="介護スタッフ（パート・アルバイト）">介護スタッフ（パート・アルバイト）</option>
+                                <option value="看護師・准看護師（パート）">看護師・准看護師（パート）</option>
+                                <option value="夜勤専属スタッフ（有料老人ホーム）">夜勤専属スタッフ（有料老人ホーム）</option>
+                                <option value="送迎専属スタッフ（パート・短時間）">送迎専属スタッフ（パート・短時間）</option>
+                                <option value="あん摩マッサージ指圧師・鍼灸師（パート）">あん摩マッサージ指圧師・鍼灸師（パート）</option>
+                                <option value="まだ決めていない・相談したい">まだ決めていない・相談したい</option>
+                    </select>
+                </div>
+
+                <div class="entry-field">
+                    <p class="entry-label">保有資格・免許 <span class="entry-opt">あてはまるものすべて</span></p>
+                    <div class="entry-choices entry-choices--wrap">
+                                <label class="entry-chip"><input type="checkbox" value="介護福祉士" data-compose="保有資格・免許"> 介護福祉士</label>
+                                <label class="entry-chip"><input type="checkbox" value="実務者研修" data-compose="保有資格・免許"> 実務者研修</label>
+                                <label class="entry-chip"><input type="checkbox" value="初任者研修" data-compose="保有資格・免許"> 初任者研修</label>
+                                <label class="entry-chip"><input type="checkbox" value="看護師" data-compose="保有資格・免許"> 看護師</label>
+                                <label class="entry-chip"><input type="checkbox" value="准看護師" data-compose="保有資格・免許"> 准看護師</label>
+                                <label class="entry-chip"><input type="checkbox" value="あん摩マッサージ指圧師" data-compose="保有資格・免許"> あん摩マッサージ指圧師</label>
+                                <label class="entry-chip"><input type="checkbox" value="はり師・きゅう師" data-compose="保有資格・免許"> はり師・きゅう師</label>
+                                <label class="entry-chip"><input type="checkbox" value="普通自動車免許" data-compose="保有資格・免許"> 普通自動車免許</label>
+                                <label class="entry-chip"><input type="checkbox" value="特になし" data-compose="保有資格・免許"> 特になし</label>
+                    </div>
+                </div>
+
+                <div class="entry-field">
+                    <label class="entry-label" for="entry-days">希望の勤務日数・時間帯</label>
+                    <input type="text" id="entry-days" data-compose="希望の勤務日数・時間帯" placeholder="例：週3日・午前中のみ／夜勤を月4回 など">
+                </div>
+
+                <div class="entry-field">
+                    <label class="entry-label" for="entry-name">お名前 <span class="entry-req">必須</span></label>
+                    <input type="text" id="entry-name" name="name" required autocomplete="name" placeholder="例：山田 花子">
+                </div>
+
+                <div class="entry-field">
+                    <label class="entry-label" for="entry-tel">電話番号 <span class="entry-req">必須</span></label>
+                    <input type="tel" id="entry-tel" name="tel" required autocomplete="tel" placeholder="例：090-0000-0000">
+                </div>
+
+                <div class="entry-field">
+                    <label class="entry-label" for="entry-email">メールアドレス <span class="entry-req">必須</span></label>
+                    <input type="email" id="entry-email" name="email" required autocomplete="email" placeholder="例：example@email.com">
+                </div>
+
+                <div class="entry-field">
+                    <label class="entry-label" for="entry-time">連絡のつきやすい時間帯</label>
+                    <input type="text" id="entry-time" name="contact-time" placeholder="例：平日の夕方以降">
+                </div>
+
+                <div class="entry-field">
+                    <label class="entry-label" for="entry-message">ご質問・ご要望など</label>
+                    <textarea id="entry-message" name="message" rows="4" placeholder="例：子育て中のため、土曜は休みたいです"></textarea>
+                </div>
+
+                <div class="entry-field entry-hp" aria-hidden="true">
+                    <label for="entry-website">（入力しないでください）</label>
+                    <input type="text" id="entry-website" name="website" tabindex="-1" autocomplete="off">
+                </div>
+
+                <p class="entry-privacy">ご入力いただいた個人情報は、採用選考とご連絡のためにのみ利用し、ご本人の同意なく第三者に提供することはございません。</p>
+                <label class="entry-agree"><input type="checkbox" name="privacy-agree" required> <span>個人情報の取り扱いに<span class="nw">同意する</span></span> <span class="entry-req">必須</span></label>
+
+                <button type="submit" class="apply-btn entry-submit">送信する</button>
+                <div class="contact-notice" data-contact-notice hidden role="status" aria-live="polite"></div>
+                <p class="entry-foot">※ メールソフトは開きません。このページから直接送信されます。</p>
+            </form>
         </div>
     </section>
 
