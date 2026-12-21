@@ -1401,27 +1401,27 @@
                 </div>
 
                 <div class="entry-field">
-                    <p class="entry-label"><span data-visit-label>面接</span>の希望日時 <span class="entry-opt">第3希望まで</span></p>
-                    <p class="entry-hint">日曜・年末年始はお休みです。8:30〜17:30の間でお選びください。日程が合わない場合はこちらからご相談します。</p>
+                    <p class="entry-label"><span data-visit-label>面接</span>の希望日時 <span class="entry-req">第3希望まで必須</span></p>
+                    <p class="entry-hint">ご都合のよい日時を3つお選びください（同じ日時は選べません）。日曜・年末年始はお休みです。3つの中からこちらで日程を決めてご連絡します。</p>
                     <div class="entry-slot">
                         <p class="entry-slot__label">第1希望 <span class="entry-req">必須</span></p>
                         <div class="entry-slot__row">
                             <input type="date" class="entry-date" data-compose="第1希望" aria-label="第1希望の日付" required>
-                            <select data-compose="第1希望" aria-label="第1希望の時間帯" required><option value="">時間帯</option><option value="9:00〜12:00（午前）">9:00〜12:00（午前）</option><option value="13:00〜16:00（午後）">13:00〜16:00（午後）</option><option value="16:00〜17:30（夕方）">16:00〜17:30（夕方）</option><option value="何時でもよい">何時でもよい</option></select>
+                            <select data-compose="第1希望" aria-label="第1希望の開始時刻" required><option value="">開始時刻</option><option value="9:00〜">9:00〜</option><option value="10:00〜">10:00〜</option><option value="11:00〜">11:00〜</option><option value="13:00〜">13:00〜</option><option value="14:00〜">14:00〜</option><option value="15:00〜">15:00〜</option><option value="16:00〜">16:00〜</option></select>
                         </div>
                     </div>
                     <div class="entry-slot">
-                        <p class="entry-slot__label">第2希望 <span class="entry-opt">任意</span></p>
+                        <p class="entry-slot__label">第2希望 <span class="entry-req">必須</span></p>
                         <div class="entry-slot__row">
-                            <input type="date" class="entry-date" data-compose="第2希望" aria-label="第2希望の日付">
-                            <select data-compose="第2希望" aria-label="第2希望の時間帯"><option value="">時間帯</option><option value="9:00〜12:00（午前）">9:00〜12:00（午前）</option><option value="13:00〜16:00（午後）">13:00〜16:00（午後）</option><option value="16:00〜17:30（夕方）">16:00〜17:30（夕方）</option><option value="何時でもよい">何時でもよい</option></select>
+                            <input type="date" class="entry-date" data-compose="第2希望" aria-label="第2希望の日付" required>
+                            <select data-compose="第2希望" aria-label="第2希望の開始時刻" required><option value="">開始時刻</option><option value="9:00〜">9:00〜</option><option value="10:00〜">10:00〜</option><option value="11:00〜">11:00〜</option><option value="13:00〜">13:00〜</option><option value="14:00〜">14:00〜</option><option value="15:00〜">15:00〜</option><option value="16:00〜">16:00〜</option></select>
                         </div>
                     </div>
                     <div class="entry-slot">
-                        <p class="entry-slot__label">第3希望 <span class="entry-opt">任意</span></p>
+                        <p class="entry-slot__label">第3希望 <span class="entry-req">必須</span></p>
                         <div class="entry-slot__row">
-                            <input type="date" class="entry-date" data-compose="第3希望" aria-label="第3希望の日付">
-                            <select data-compose="第3希望" aria-label="第3希望の時間帯"><option value="">時間帯</option><option value="9:00〜12:00（午前）">9:00〜12:00（午前）</option><option value="13:00〜16:00（午後）">13:00〜16:00（午後）</option><option value="16:00〜17:30（夕方）">16:00〜17:30（夕方）</option><option value="何時でもよい">何時でもよい</option></select>
+                            <input type="date" class="entry-date" data-compose="第3希望" aria-label="第3希望の日付" required>
+                            <select data-compose="第3希望" aria-label="第3希望の開始時刻" required><option value="">開始時刻</option><option value="9:00〜">9:00〜</option><option value="10:00〜">10:00〜</option><option value="11:00〜">11:00〜</option><option value="13:00〜">13:00〜</option><option value="14:00〜">14:00〜</option><option value="15:00〜">15:00〜</option><option value="16:00〜">16:00〜</option></select>
                         </div>
                     </div>
                 </div>
@@ -1529,6 +1529,20 @@
       Array.prototype.forEach.call(form.querySelectorAll('input[name="inquiry-type"]'), function (r) { r.addEventListener('change', syncLabel); });
       form.addEventListener('reset', function () { setTimeout(syncLabel, 0); });
       syncLabel();
+      // 第1〜第3希望が同じ日時にならないようにする
+      var slots = form.querySelectorAll('.entry-slot');
+      function checkDup() {
+        var seen = {};
+        Array.prototype.forEach.call(slots, function (sl) {
+          var d = sl.querySelector('.entry-date'), t = sl.querySelector('select');
+          var key = d.value && t.value ? d.value + ' ' + t.value : '';
+          var sun = d.value && new Date(d.value + 'T00:00:00').getDay() === 0;
+          d.setCustomValidity(sun ? '日曜はお休みです。ほかの日をお選びください' : '');
+          t.setCustomValidity(key && seen[key] ? 'ほかの希望と同じ日時です。別の日時をお選びください' : '');
+          if (key) seen[key] = true;
+        });
+      }
+      Array.prototype.forEach.call(form.querySelectorAll('.entry-slot input, .entry-slot select'), function (el) { el.addEventListener('change', checkDup); });
     })();
     </script>
         </div>
