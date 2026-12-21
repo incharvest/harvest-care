@@ -905,7 +905,9 @@
         .entry-age { display: flex; align-items: center; gap: 0.4rem; }
         .entry-form input[type="number"] { width: 100%; box-sizing: border-box; font-size: 16px; padding: 0.8rem 0.9rem; border: 1px solid rgba(255,255,255,0.3); background: rgba(255,255,255,0.95); color: #333; border-radius: 2px; font-family: inherit; }
         .entry-hint { font-size: 0.78rem; color: rgba(255,255,255,0.7); margin: -0.2rem 0 0.8rem; line-height: 1.7; }
-        .entry-slot { margin-bottom: 0.8rem; }
+        .entry-slot { margin-bottom: 0.8rem; transition: opacity .2s; }
+        .entry-slot.is-muted { opacity: 0.45; }
+        .entry-consult { margin: 0 0 1rem; width: 100%; box-sizing: border-box; }
         .entry-slot__label { font-size: 0.82rem; margin-bottom: 0.35rem; }
         .entry-slot__row { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; }
         .entry-form input[type="date"] { width: 100%; box-sizing: border-box; font-size: 16px; padding: 0.7rem 0.6rem; border: 1px solid rgba(255,255,255,0.3); background: rgba(255,255,255,0.95); color: #333; border-radius: 2px; font-family: inherit; min-height: 3rem; -webkit-appearance: none; appearance: none; }
@@ -1401,8 +1403,9 @@
                 </div>
 
                 <div class="entry-field">
-                    <p class="entry-label"><span data-visit-label>面接</span>の希望日時 <span class="entry-req">第3希望まで必須</span></p>
-                    <p class="entry-hint">ご都合のよい日時を3つお選びください（同じ日時は選べません）。日曜・年末年始はお休みです。3つの中からこちらで日程を決めてご連絡します。</p>
+                    <p class="entry-label"><span data-visit-label>面接</span>の希望日時 <span class="entry-opt">第3希望まで</span></p>
+                    <p class="entry-hint">第1希望だけでも送れます。候補が多いほど日程を決めやすくなります。日曜・年末年始はお休みです。いただいた候補をもとに、こちらから日程をご連絡します。</p>
+                    <label class="entry-chip entry-consult"><input type="checkbox" id="entry-consult" value="電話・メールで相談したい" data-compose="日程" data-compose-omit-empty> 日程はまだ決められない（電話・メールで相談したい）</label>
                     <div class="entry-slot">
                         <p class="entry-slot__label">第1希望 <span class="entry-req">必須</span></p>
                         <div class="entry-slot__row">
@@ -1411,17 +1414,17 @@
                         </div>
                     </div>
                     <div class="entry-slot">
-                        <p class="entry-slot__label">第2希望 <span class="entry-req">必須</span></p>
+                        <p class="entry-slot__label">第2希望 <span class="entry-opt">任意</span></p>
                         <div class="entry-slot__row">
-                            <input type="date" class="entry-date" data-compose="第2希望" aria-label="第2希望の日付" required>
-                            <select data-compose="第2希望" aria-label="第2希望の開始時刻" required><option value="">開始時刻</option><option value="9:00〜">9:00〜</option><option value="10:00〜">10:00〜</option><option value="11:00〜">11:00〜</option><option value="13:00〜">13:00〜</option><option value="14:00〜">14:00〜</option><option value="15:00〜">15:00〜</option><option value="16:00〜">16:00〜</option></select>
+                            <input type="date" class="entry-date" data-compose="第2希望" aria-label="第2希望の日付">
+                            <select data-compose="第2希望" aria-label="第2希望の開始時刻"><option value="">開始時刻</option><option value="9:00〜">9:00〜</option><option value="10:00〜">10:00〜</option><option value="11:00〜">11:00〜</option><option value="13:00〜">13:00〜</option><option value="14:00〜">14:00〜</option><option value="15:00〜">15:00〜</option><option value="16:00〜">16:00〜</option></select>
                         </div>
                     </div>
                     <div class="entry-slot">
-                        <p class="entry-slot__label">第3希望 <span class="entry-req">必須</span></p>
+                        <p class="entry-slot__label">第3希望 <span class="entry-opt">任意</span></p>
                         <div class="entry-slot__row">
-                            <input type="date" class="entry-date" data-compose="第3希望" aria-label="第3希望の日付" required>
-                            <select data-compose="第3希望" aria-label="第3希望の開始時刻" required><option value="">開始時刻</option><option value="9:00〜">9:00〜</option><option value="10:00〜">10:00〜</option><option value="11:00〜">11:00〜</option><option value="13:00〜">13:00〜</option><option value="14:00〜">14:00〜</option><option value="15:00〜">15:00〜</option><option value="16:00〜">16:00〜</option></select>
+                            <input type="date" class="entry-date" data-compose="第3希望" aria-label="第3希望の日付">
+                            <select data-compose="第3希望" aria-label="第3希望の開始時刻"><option value="">開始時刻</option><option value="9:00〜">9:00〜</option><option value="10:00〜">10:00〜</option><option value="11:00〜">11:00〜</option><option value="13:00〜">13:00〜</option><option value="14:00〜">14:00〜</option><option value="15:00〜">15:00〜</option><option value="16:00〜">16:00〜</option></select>
                         </div>
                     </div>
                 </div>
@@ -1529,6 +1532,16 @@
       Array.prototype.forEach.call(form.querySelectorAll('input[name="inquiry-type"]'), function (r) { r.addEventListener('change', syncLabel); });
       form.addEventListener('reset', function () { setTimeout(syncLabel, 0); });
       syncLabel();
+      // 「日程は相談したい」を選んだら、第1希望の必須を外して入力欄を薄くする
+      var consult = document.getElementById('entry-consult');
+      var first = form.querySelectorAll('.entry-slot')[0];
+      function syncConsult() {
+        var on = consult && consult.checked;
+        Array.prototype.forEach.call(first.querySelectorAll('input, select'), function (el) { el.required = !on; });
+        Array.prototype.forEach.call(form.querySelectorAll('.entry-slot'), function (sl) { sl.classList.toggle('is-muted', !!on); });
+        first.querySelector('.entry-slot__label').innerHTML = '第1希望 ' + (on ? '<span class="entry-opt">任意</span>' : '<span class="entry-req">必須</span>');
+      }
+      if (consult) { consult.addEventListener('change', syncConsult); form.addEventListener('reset', function () { setTimeout(syncConsult, 0); }); syncConsult(); }
       // 第1〜第3希望が同じ日時にならないようにする
       var slots = form.querySelectorAll('.entry-slot');
       function checkDup() {

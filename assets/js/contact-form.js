@@ -78,7 +78,10 @@
           if (!groups[label]) { groups[label] = []; order.push(label); }
           if (v) groups[label].push(v);
         });
-        order.forEach(function (label) { composed.push('■ ' + label + '：' + (groups[label].length ? groups[label].join('、') : '（未記入）')); });
+        order.forEach(function (label) {
+          if (!groups[label].length && form.querySelector('[data-compose="' + label + '"][data-compose-omit-empty]')) return;
+          composed.push('■ ' + label + '：' + (groups[label].length ? groups[label].join('、') : '（未記入）'));
+        });
         if (composed.length) {
           var msg = data.get('message') || '';
           data.set('message', composed.join('\n') + (msg ? '\n\n' + msg : ''));
