@@ -901,6 +901,9 @@
         .entry-form .contact-notice { margin-top: 1.2rem; padding: 1rem 1.2rem; border: 1px solid currentColor; font-size: 0.9rem; line-height: 1.9; }
         .entry-form .contact-notice a { color: inherit; font-weight: 700; }
         .entry-form .contact-notice--error { border-width: 2px; }
+        .entry-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 0.8rem; }
+        .entry-age { display: flex; align-items: center; gap: 0.4rem; }
+        .entry-form input[type="number"] { width: 100%; box-sizing: border-box; font-size: 16px; padding: 0.8rem 0.9rem; border: 1px solid rgba(255,255,255,0.3); background: rgba(255,255,255,0.95); color: #333; border-radius: 2px; font-family: inherit; }
         .entry-hint { font-size: 0.78rem; color: rgba(255,255,255,0.7); margin: -0.2rem 0 0.8rem; line-height: 1.7; }
         .entry-slot { margin-bottom: 0.8rem; }
         .entry-slot__label { font-size: 0.82rem; margin-bottom: 0.35rem; }
@@ -1459,6 +1462,17 @@
                 <div class="entry-field">
                     <label class="entry-label" for="entry-name">お名前 <span class="entry-req">必須</span></label>
                     <input type="text" id="entry-name" name="name" required autocomplete="name" placeholder="例：山田 花子">
+                </div>
+
+                <div class="entry-field entry-pair">
+                    <div>
+                        <label class="entry-label" for="entry-age">年齢 <span class="entry-req">必須</span></label>
+                        <div class="entry-age"><input type="number" id="entry-age" data-compose="年齢" data-compose-suffix="歳" inputmode="numeric" min="15" max="99" required placeholder="例：45"><span>歳</span></div>
+                    </div>
+                    <div>
+                        <label class="entry-label" for="entry-gender">性別 <span class="entry-opt">任意</span></label>
+                        <select id="entry-gender" data-compose="性別"><option value="">選択</option><option value="男性">男性</option><option value="女性">女性</option><option value="回答しない">回答しない</option></select>
+                    </div>
                 </div>
 
                 <div class="entry-field">

@@ -74,6 +74,7 @@
             var dt = new Date(v + 'T00:00:00');
             v = dt.getFullYear() + '年' + (dt.getMonth() + 1) + '月' + dt.getDate() + '日（' + '日月火水木金土'.charAt(dt.getDay()) + '）';
           }
+          if (v && el.getAttribute('data-compose-suffix')) v += el.getAttribute('data-compose-suffix');
           if (!groups[label]) { groups[label] = []; order.push(label); }
           if (v) groups[label].push(v);
         });
