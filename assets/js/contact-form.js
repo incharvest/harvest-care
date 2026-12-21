@@ -70,6 +70,10 @@
           var label = el.getAttribute('data-compose');
           if ((el.type === 'checkbox' || el.type === 'radio') && !el.checked) { if (!groups[label]) { groups[label] = []; order.push(label); } return; }
           var v = String(el.value || '').trim();
+          if (el.type === 'date' && /^\d{4}-\d{2}-\d{2}$/.test(v)) {
+            var dt = new Date(v + 'T00:00:00');
+            v = dt.getFullYear() + '年' + (dt.getMonth() + 1) + '月' + dt.getDate() + '日（' + '日月火水木金土'.charAt(dt.getDay()) + '）';
+          }
           if (!groups[label]) { groups[label] = []; order.push(label); }
           if (v) groups[label].push(v);
         });

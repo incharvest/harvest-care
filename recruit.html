@@ -901,6 +901,13 @@
         .entry-form .contact-notice { margin-top: 1.2rem; padding: 1rem 1.2rem; border: 1px solid currentColor; font-size: 0.9rem; line-height: 1.9; }
         .entry-form .contact-notice a { color: inherit; font-weight: 700; }
         .entry-form .contact-notice--error { border-width: 2px; }
+        .entry-hint { font-size: 0.78rem; color: rgba(255,255,255,0.7); margin: -0.2rem 0 0.8rem; line-height: 1.7; }
+        .entry-slot { margin-bottom: 0.8rem; }
+        .entry-slot__label { font-size: 0.82rem; margin-bottom: 0.35rem; }
+        .entry-slot__row { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; }
+        .entry-form input[type="date"] { width: 100%; box-sizing: border-box; font-size: 16px; padding: 0.7rem 0.6rem; border: 1px solid rgba(255,255,255,0.3); background: rgba(255,255,255,0.95); color: #333; border-radius: 2px; font-family: inherit; min-height: 3rem; -webkit-appearance: none; appearance: none; }
+        .entry-slot__row select { padding: 0.7rem 0.6rem; min-height: 3rem; }
+        @media (max-width: 420px) { .entry-slot__row { grid-template-columns: 1fr; } }
         @media (max-width: 768px) { .entry-form { padding: 1.6rem 1.1rem; } }
     </style>
     <link rel="preload" as="image" href="assets/photos/real-harvest-entrance.jpg" fetchpriority="high">
@@ -1385,8 +1392,34 @@
                 <div class="entry-field">
                     <p class="entry-label">ご希望 <span class="entry-req">必須</span></p>
                     <div class="entry-choices">
-                        <label class="entry-chip"><input type="radio" name="inquiry-type" value="応募" required checked> 応募したい</label>
-                        <label class="entry-chip"><input type="radio" name="inquiry-type" value="見学・話を聞きたい"> まずは見学・話を聞きたい</label>
+                        <label class="entry-chip"><input type="radio" name="inquiry-type" value="面接を希望" required checked> 面接を受けたい</label>
+                        <label class="entry-chip"><input type="radio" name="inquiry-type" value="見学を希望"> まずは見学したい</label>
+                    </div>
+                </div>
+
+                <div class="entry-field">
+                    <p class="entry-label"><span data-visit-label>面接</span>の希望日時 <span class="entry-opt">第3希望まで</span></p>
+                    <p class="entry-hint">日曜・年末年始はお休みです。8:30〜17:30の間でお選びください。日程が合わない場合はこちらからご相談します。</p>
+                    <div class="entry-slot">
+                        <p class="entry-slot__label">第1希望 <span class="entry-req">必須</span></p>
+                        <div class="entry-slot__row">
+                            <input type="date" class="entry-date" data-compose="第1希望" aria-label="第1希望の日付" required>
+                            <select data-compose="第1希望" aria-label="第1希望の時間帯" required><option value="">時間帯</option><option value="9:00〜12:00（午前）">9:00〜12:00（午前）</option><option value="13:00〜16:00（午後）">13:00〜16:00（午後）</option><option value="16:00〜17:30（夕方）">16:00〜17:30（夕方）</option><option value="何時でもよい">何時でもよい</option></select>
+                        </div>
+                    </div>
+                    <div class="entry-slot">
+                        <p class="entry-slot__label">第2希望 <span class="entry-opt">任意</span></p>
+                        <div class="entry-slot__row">
+                            <input type="date" class="entry-date" data-compose="第2希望" aria-label="第2希望の日付">
+                            <select data-compose="第2希望" aria-label="第2希望の時間帯"><option value="">時間帯</option><option value="9:00〜12:00（午前）">9:00〜12:00（午前）</option><option value="13:00〜16:00（午後）">13:00〜16:00（午後）</option><option value="16:00〜17:30（夕方）">16:00〜17:30（夕方）</option><option value="何時でもよい">何時でもよい</option></select>
+                        </div>
+                    </div>
+                    <div class="entry-slot">
+                        <p class="entry-slot__label">第3希望 <span class="entry-opt">任意</span></p>
+                        <div class="entry-slot__row">
+                            <input type="date" class="entry-date" data-compose="第3希望" aria-label="第3希望の日付">
+                            <select data-compose="第3希望" aria-label="第3希望の時間帯"><option value="">時間帯</option><option value="9:00〜12:00（午前）">9:00〜12:00（午前）</option><option value="13:00〜16:00（午後）">13:00〜16:00（午後）</option><option value="16:00〜17:30（夕方）">16:00〜17:30（夕方）</option><option value="何時でもよい">何時でもよい</option></select>
+                        </div>
                     </div>
                 </div>
 
@@ -1460,6 +1493,30 @@
                 <div class="contact-notice" data-contact-notice hidden role="status" aria-live="polite"></div>
                 <p class="entry-foot">※ メールソフトは開きません。このページから直接送信されます。</p>
             </form>
+    <script>
+    /* 応募フォーム：希望日は明日以降、日曜は選べない（2026-12-21〜） */
+    (function () {
+      var form = document.getElementById('entry-form'); if (!form) return;
+      var d = new Date(); d.setDate(d.getDate() + 1);
+      var min = d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2);
+      Array.prototype.forEach.call(form.querySelectorAll('.entry-date'), function (el) {
+        el.min = min;
+        el.addEventListener('change', function () {
+          var v = el.value ? new Date(el.value + 'T00:00:00') : null;
+          el.setCustomValidity(v && v.getDay() === 0 ? '日曜はお休みです。ほかの日をお選びください' : '');
+          if (v && v.getDay() === 0) el.reportValidity();
+        });
+      });
+      var label = form.querySelector('[data-visit-label]');
+      function syncLabel() {
+        var r = form.querySelector('input[name="inquiry-type"]:checked');
+        if (label) label.textContent = (r && r.value.indexOf('見学') === 0) ? '見学' : '面接';
+      }
+      Array.prototype.forEach.call(form.querySelectorAll('input[name="inquiry-type"]'), function (r) { r.addEventListener('change', syncLabel); });
+      form.addEventListener('reset', function () { setTimeout(syncLabel, 0); });
+      syncLabel();
+    })();
+    </script>
         </div>
     </section>
 
