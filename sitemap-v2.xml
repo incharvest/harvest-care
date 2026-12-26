@@ -11,30 +11,37 @@
   Google に知らせるのは sitemap.xml だけです。
   このファイルを消してよいのは、Search Console の「サイトマップ」画面から
   sitemap-v2.xml の登録を削除したあとです。
+
+  中身は sitemap.xml と同じに保つこと（片方だけ古いと Google が混乱します）。
 -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://incharvest.github.io/harvest-care/</loc>
+    <lastmod>2026-09-06</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
     <loc>https://incharvest.github.io/harvest-care/dayservice.html</loc>
+    <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://incharvest.github.io/harvest-care/resthome.html</loc>
+    <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.9</priority>
+    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://incharvest.github.io/harvest-care/caremanager.html</loc>
+    <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://incharvest.github.io/harvest-care/recruit.html</loc>
+    <lastmod>2026-12-21</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
