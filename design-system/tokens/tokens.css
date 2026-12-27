@@ -28,6 +28,8 @@
   --color-accent-light: #e0b05e;
   --color-accent-dark:  #a07830;
   --color-accent-muted: rgba(200, 150, 60, 0.1);
+  /* 文字用のタン。--color-accent と同じ色味で、明るい背景でも読める濃さ */
+  --color-accent-text: #7d5f3d;
 
   /* Backgrounds */
   --color-cream:      #f4f8f2;
@@ -46,7 +48,7 @@
   --color-text-muted:      #4a6e80;
   --color-text-secondary:  #4a6e80;
   --color-text-inverse:    #ffffff;
-  --color-text-inverse-muted: rgba(255, 255, 255, 0.75);
+  --color-text-inverse-muted: rgba(255, 255, 255, 0.88);
 
   /* Semantic Colors */
   --color-success: #4a7c59;
@@ -88,8 +90,8 @@
   --font-size-body: clamp(1rem, 1.8vw, 1.125rem);  /* min 16px, target 18px */
   --font-size-body-sm: clamp(0.9rem, 1.5vw, 1rem);
   --font-size-small: clamp(0.85rem, 1.3vw, 0.95rem);
-  --font-size-caption: 0.8rem;
-  --font-size-label: 0.75rem;
+  --font-size-caption: 0.85rem;
+  --font-size-label: 0.82rem;
 
   /* Font Weights */
   --font-weight-light: 300;

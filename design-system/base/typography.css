@@ -97,7 +97,7 @@
   line-height: 1;
   letter-spacing: var(--letter-spacing-widest);
   text-transform: uppercase;
-  color: var(--color-accent);
+  color: var(--color-accent-text);
 }
 
 .caption {
@@ -120,7 +120,7 @@
   font-weight: var(--font-weight-medium);
   letter-spacing: var(--letter-spacing-widest);
   text-transform: uppercase;
-  color: var(--color-accent);
+  color: var(--color-accent-text);
   margin-bottom: var(--space-3);
 }
 
@@ -148,7 +148,7 @@
  * ======================================== */
 
 .text-primary { color: var(--color-primary); }
-.text-accent { color: var(--color-accent); }
+.text-accent { color: var(--color-accent-text); }
 .text-muted { color: var(--color-text-secondary); }
 .text-inverse { color: var(--color-text-inverse); }
 .text-inverse-muted { color: var(--color-text-inverse-muted); }
@@ -245,7 +245,7 @@
 }
 
 .prose a {
-  color: var(--color-accent);
+  color: var(--color-accent-text);
   text-decoration: underline;
   text-underline-offset: 2px;
 }

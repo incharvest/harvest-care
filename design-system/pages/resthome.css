@@ -69,7 +69,7 @@
   text-transform: uppercase;
   border: 1px solid var(--color-accent);
   border-radius: var(--radius-sm);
-  color: var(--color-accent);
+  color: var(--color-accent-text);
 }
 
 .resthome-hero-title {
@@ -82,7 +82,7 @@
 }
 
 .resthome-hero-title .accent {
-  color: var(--color-accent);
+  color: var(--color-accent-text);
 }
 
 .resthome-hero-subtitle {
@@ -104,7 +104,7 @@
   flex-direction: column;
   align-items: center;
   gap: var(--space-2);
-  color: rgba(255, 255, 255, 0.6);
+  color: rgba(255, 255, 255, 0.92);
   font-size: var(--font-size-caption);
   letter-spacing: var(--letter-spacing-widest);
   animation: scroll-hint 2s infinite;
@@ -224,7 +224,7 @@
   margin: 0 auto var(--space-5);
   background-color: var(--color-accent-muted);
   border-radius: var(--radius-full);
-  color: var(--color-accent);
+  color: var(--color-accent-text);
   font-size: 1.5rem;
 }
 
@@ -303,7 +303,7 @@
 .feature-detail-label {
   font-size: var(--font-size-small);
   font-weight: var(--font-weight-medium);
-  color: var(--color-accent);
+  color: var(--color-accent-text);
   letter-spacing: var(--letter-spacing-wide);
 }
 
@@ -475,7 +475,7 @@
 .pricing-card-label {
   font-size: var(--font-size-small);
   letter-spacing: var(--letter-spacing-wider);
-  color: var(--color-accent);
+  color: var(--color-accent-text);
   font-weight: var(--font-weight-medium);
 }
 
@@ -494,13 +494,13 @@
 .pricing-card-price small {
   font-size: var(--font-size-body);
   font-weight: var(--font-weight-regular);
-  color: rgba(255, 255, 255, 0.6);
+  color: rgba(255, 255, 255, 0.92);
 }
 
 .pricing-card-note {
   margin-top: var(--space-3);
   font-size: var(--font-size-small);
-  color: rgba(255, 255, 255, 0.5);
+  color: rgba(255, 255, 255, 0.88);
   line-height: var(--line-height-snug);
 }
 
@@ -508,7 +508,7 @@
   text-align: center;
   margin-top: var(--space-8);
   font-size: var(--font-size-small);
-  color: rgba(255, 255, 255, 0.5);
+  color: rgba(255, 255, 255, 0.88);
 }
 
 /* Pricing Breakdown Table */
@@ -536,14 +536,14 @@
 .pricing-table td {
   padding: var(--space-3) var(--space-4);
   font-size: var(--font-size-small);
-  color: rgba(255, 255, 255, 0.8);
+  color: rgba(255, 255, 255, 0.92);
   text-align: left;
 }
 
 .pricing-table th {
   white-space: nowrap;
   font-weight: var(--font-weight-medium);
-  color: var(--color-accent);
+  color: var(--color-accent-text);
   width: 140px;
 }
 
@@ -559,7 +559,7 @@
 .pricing-table-sub td {
   padding: 0 var(--space-4) var(--space-3);
   font-size: var(--font-size-caption);
-  color: rgba(255, 255, 255, 0.45);
+  color: rgba(255, 255, 255, 0.88);
   text-align: left;
   line-height: var(--line-height-normal);
   white-space: normal;
@@ -664,7 +664,7 @@
 .flow-step-num {
   font-size: var(--font-size-caption);
   font-weight: var(--font-weight-semibold);
-  color: var(--color-accent);
+  color: var(--color-accent-text);
   letter-spacing: var(--letter-spacing-wider);
 }
 
@@ -678,7 +678,7 @@
 
 .flow-arrow {
   font-size: 1.8rem;
-  color: var(--color-accent);
+  color: var(--color-accent-text);
   line-height: 1;
   flex-shrink: 0;
 }
@@ -727,7 +727,7 @@
   align-items: center;
   justify-content: center;
   margin-top: 2px;
-  color: var(--color-accent);
+  color: var(--color-accent-text);
 }
 
 .requirement-text {
@@ -829,7 +829,7 @@
   display: block;
   font-size: var(--font-size-small);
   letter-spacing: var(--letter-spacing-wider);
-  color: var(--color-accent);
+  color: var(--color-accent-text);
   margin-bottom: var(--space-3);
 }
 
@@ -846,7 +846,7 @@
 .cta-phone-hours {
   display: block;
   font-size: var(--font-size-small);
-  color: rgba(255, 255, 255, 0.5);
+  color: rgba(255, 255, 255, 0.88);
 }
 
 .cta-form-wrapper h3 {
@@ -884,12 +884,12 @@
 
 .resthome-footer-nav a {
   font-size: var(--font-size-small);
-  color: rgba(255, 255, 255, 0.6);
+  color: rgba(255, 255, 255, 0.92);
   transition: var(--transition-fast);
 }
 
 .resthome-footer-nav a:hover {
-  color: var(--color-accent);
+  color: var(--color-accent-text);
 }
 
 .resthome-footer-divider {
@@ -903,13 +903,13 @@
   font-family: var(--font-heading);
   font-size: var(--font-size-small);
   letter-spacing: var(--letter-spacing-wider);
-  color: rgba(255, 255, 255, 0.5);
+  color: rgba(255, 255, 255, 0.88);
   margin-bottom: var(--space-2);
 }
 
 .resthome-footer-copyright {
   font-size: var(--font-size-caption);
-  color: rgba(255, 255, 255, 0.3);
+  color: rgba(255, 255, 255, 0.8);
 }
 
 /* ========================================
@@ -962,7 +962,7 @@
   width: 140px;
   font-size: var(--font-size-caption);
   font-weight: 500;
-  color: var(--color-accent);
+  color: var(--color-accent-text);
   background: rgba(184, 149, 110, 0.08);
   vertical-align: top;
   white-space: nowrap;
@@ -975,14 +975,14 @@
 }
 
 .summary-table td strong {
-  color: var(--color-accent);
+  color: var(--color-accent-text);
   font-size: var(--font-size-lg);
 }
 
 .summary-table td small {
   display: block;
   font-size: var(--font-size-caption);
-  color: rgba(255, 255, 255, 0.5);
+  color: rgba(255, 255, 255, 0.88);
   margin-top: var(--space-1);
 }
 
@@ -1102,8 +1102,8 @@
   align-items: center;
   gap: var(--space-2);
   padding: var(--space-3) var(--space-6);
-  background: #06C755;
-  border: 1px solid #06C755;
+  background: #05803a;
+  border: 1px solid #05803a;
   color: var(--color-white);
   border-radius: var(--radius-md);
   font-size: var(--font-size-body-sm);
@@ -1114,8 +1114,8 @@
 }
 
 .btn-line:hover {
-  background: #05b34b;
-  border-color: #05b34b;
+  background: #046b30;
+  border-color: #046b30;
 }
 
 /* サブセクション見出し（料金・入居条件内のh3） */
@@ -1144,9 +1144,9 @@
   color: rgba(255, 255, 255, 0.7);
 }
 
-/* 免責事項などの薄いテキスト */
+/* 免責事項などの控えめなテキスト */
 .text-muted-light {
-  opacity: 0.7;
+  opacity: 1;
 }
 
 /* --- Photo Strip 周辺のドゥードル散配置 -------------------------------- */
@@ -1266,14 +1266,14 @@
 }
 
 .vacancy-bar__status-cap {
-  font-size: 0.8rem;
+  font-size: 0.9rem;
   color: var(--color-text-secondary);
   letter-spacing: 0.04em;
 }
 
 .vacancy-bar__status-sub {
   margin: 0;
-  font-size: 0.82rem;
+  font-size: 0.9rem;
   color: var(--color-primary);
   line-height: 1.55;
 }
@@ -1316,7 +1316,7 @@
 .vacancy-bar__cta-icon {
   display: inline-flex;
   align-items: center;
-  color: var(--color-accent);
+  color: var(--color-accent-text);
   transition: color 0.25s ease;
 }
 
@@ -1338,8 +1338,8 @@
 }
 
 .vacancy-bar__cta-hours {
-  font-size: 0.7rem;
-  opacity: 0.75;
+  font-size: 0.82rem;
+  opacity: 1;
   margin-top: 3px;
   letter-spacing: 0.04em;
 }
@@ -1360,10 +1360,10 @@
     gap: var(--space-2);
   }
   .vacancy-bar__text {
-    font-size: 0.82rem;
+    font-size: 0.9rem;
   }
   .vacancy-bar__status-count { font-size: 1.15rem; }
-  .vacancy-bar__status-sub { font-size: 0.78rem; }
+  .vacancy-bar__status-sub { font-size: 0.82rem; }
   .vacancy-bar__br { display: inline; }
   .vacancy-bar__cta {
     justify-content: center;
@@ -1393,15 +1393,15 @@
 }
 
 .vacancy-callout__text strong {
-  color: var(--color-accent-light);
+  color: #ecd9bd;
   font-weight: var(--font-weight-medium);
   letter-spacing: 0.05em;
 }
 
 .vacancy-callout__text time {
   color: var(--color-white);
-  opacity: 0.75;
-  font-size: 0.9em;
+  opacity: 1;
+  font-size: 0.95em;
   margin: 0 2px;
 }
 
@@ -1415,7 +1415,7 @@
 
 .vacancy-callout__link {
   display: inline-block;
-  color: var(--color-accent-light);
+  color: #ecd9bd;
   text-decoration: none;
   font-weight: var(--font-weight-medium);
   border-bottom: 1px solid rgba(201, 165, 120, 0.4);
@@ -1434,7 +1434,7 @@
     margin-top: var(--space-6);
     padding: var(--space-3) var(--space-4);
   }
-  .vacancy-callout__text { font-size: 0.82rem; }
+  .vacancy-callout__text { font-size: 0.9rem; }
   .vacancy-callout__link { font-size: 0.9rem; }
 }
 
@@ -1592,8 +1592,8 @@
   font-style: italic;
   letter-spacing: 0.32em;
   text-transform: uppercase;
-  font-size: 0.78rem;
-  color: var(--color-accent, #c89968);
+  font-size: 0.82rem;
+  color: var(--color-accent-text);
   margin-bottom: 0.5rem;
 }
 
@@ -1639,4 +1639,25 @@
 @media (prefers-reduced-motion: reduce) {
   .care-detail-figure--restroom,
   .care-detail-figure--sink { transform: none; }
+}
+
+/* 濃い茶色の帯の上では、差し色の文字を明るいタンに切り替える */
+.section--dark,
+.section--cta,
+.cta-section,
+.resthome-footer {
+  --color-accent-text: #e2ccae;
+}
+
+.pricing-table th small {
+  font-size: 0.95em;
+}
+
+.badge.badge--xs {
+  font-size: 0.82rem;
+  letter-spacing: 0.04em;
+}
+
+.vacancy-bar__status-sub time {
+  color: inherit;
 }

@@ -111,7 +111,7 @@
 
 .badge--filled {
   background: var(--color-accent);
-  color: var(--color-primary);
+  color: #2a2420;
 }
 
 .badge--subtle {

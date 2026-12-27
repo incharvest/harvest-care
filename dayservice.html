@@ -80,7 +80,8 @@
             /* Accent: Warm Harvest Gold */
             --color-accent:       #c8963c;
             --color-accent-light: #e0b05e;
-            --color-accent-dark:  #a07830;
+            --color-accent-dark:  #7d5c20; /* 明るい背景の上の文字用 */
+            --color-accent-on-dark:#ecc98c; /* 緑の背景の上の文字用 */
 
             /* Backgrounds */
             --color-cream:        #f4f8f2;
@@ -241,7 +242,7 @@
             text-decoration: none;
             color: rgba(255, 255, 255, 0.8);
             font-weight: 400;
-            font-size: 0.78rem;
+            font-size: 0.82rem;
             letter-spacing: 0;
             white-space: nowrap;
             position: relative;
@@ -260,7 +261,7 @@
         }
 
         header nav a:hover {
-            color: var(--color-accent);
+            color: var(--color-accent-on-dark);
         }
 
         header nav a:hover::after {
@@ -279,10 +280,10 @@
             gap: 8px;
             background: transparent;
             border: 1px solid var(--color-accent);
-            color: var(--color-accent);
+            color: var(--color-accent-on-dark);
             padding: 10px 20px;
             font-weight: 400;
-            font-size: 0.85rem;
+            font-size: 0.9rem;
             text-decoration: none;
             letter-spacing: 0.1em;
             transition: var(--transition);
@@ -290,7 +291,7 @@
 
         .header-contact-btn:hover {
             background: var(--color-accent);
-            color: var(--color-primary);
+            color: var(--color-text);
         }
 
         .header-contact-btn.tel {
@@ -299,7 +300,7 @@
 
         .header-contact-btn.mail {
             background: var(--color-accent);
-            color: var(--color-primary);
+            color: var(--color-text);
         }
 
         .header-contact-btn.mail:hover {
@@ -345,9 +346,9 @@
         .hero-badge {
             display: inline-block;
             border: 1px solid var(--color-accent);
-            color: var(--color-accent);
+            color: var(--color-accent-dark);
             padding: 8px 24px;
-            font-size: 0.75rem;
+            font-size: 0.82rem;
             letter-spacing: 0.2em;
             margin-bottom: 2rem;
         }
@@ -362,7 +363,7 @@
         }
 
         .hero h1 span {
-            color: var(--color-accent);
+            color: var(--color-accent-dark);
         }
 
         .hero-description {
@@ -370,7 +371,7 @@
             color: rgba(255, 255, 255, 0.8);
             margin-bottom: 3rem;
             line-height: 2.2;
-            font-weight: 300;
+            font-weight: 400;
         }
 
         .hero-line {
@@ -396,8 +397,8 @@
         }
 
         .section-en {
-            font-size: 0.7rem;
-            color: var(--color-accent);
+            font-size: 0.82rem;
+            color: var(--color-accent-dark);
             letter-spacing: 0.3em;
             margin-bottom: 1rem;
             font-weight: 400;
@@ -457,7 +458,7 @@
             align-items: center;
             gap: 0.8rem;
             font-style: italic;
-            font-size: 0.82rem;
+            font-size: 0.9rem;
             letter-spacing: 0.3em;
             color: var(--color-accent-dark);
             text-transform: uppercase;
@@ -690,7 +691,7 @@
         .concept-text p {
             color: var(--color-text-light);
             margin-bottom: 1.5rem;
-            font-weight: 300;
+            font-weight: 400;
         }
 
         .concept-details {
@@ -705,7 +706,7 @@
             font-weight: 600;
             color: var(--color-accent-dark);
             margin-bottom: 0.5rem;
-            font-size: 0.85rem;
+            font-size: 0.9rem;
             letter-spacing: 0.1em;
         }
 
@@ -723,6 +724,11 @@
         .features {
             background: var(--color-primary);
             color: var(--color-white);
+        }
+
+        .features .section-en,
+        .cta .section-en {
+            color: var(--color-accent-on-dark);
         }
 
         .features .section-title {
@@ -755,8 +761,8 @@
         }
 
         .feature-number {
-            font-size: 0.7rem;
-            color: var(--color-accent);
+            font-size: 0.82rem;
+            color: var(--color-accent-on-dark);
             letter-spacing: 0.2em;
             margin-bottom: 1rem;
         }
@@ -770,10 +776,10 @@
         }
 
         .feature-description {
-            font-size: 0.85rem;
-            color: rgba(255, 255, 255, 0.7);
+            font-size: 0.9rem;
+            color: rgba(255, 255, 255, 0.92);
             line-height: 1.9;
-            font-weight: 300;
+            font-weight: 400;
         }
 
         /* 中間CTAバナー */
@@ -794,8 +800,8 @@
         }
 
         .mid-cta-label {
-            font-size: 0.8rem;
-            color: var(--color-accent);
+            font-size: 0.9rem;
+            color: var(--color-accent-on-dark);
             letter-spacing: 0.15em;
             margin-bottom: 0.5rem;
         }
@@ -811,7 +817,7 @@
         .mid-cta-description {
             font-size: 0.9rem;
             color: rgba(255, 255, 255, 0.8);
-            font-weight: 300;
+            font-weight: 400;
         }
 
         .mid-cta-buttons {
@@ -836,7 +842,7 @@
 
         .mid-cta-btn.primary {
             background: var(--color-accent);
-            color: var(--color-primary);
+            color: var(--color-text);
         }
 
         .mid-cta-btn.primary:hover {
@@ -860,7 +866,8 @@
             color: var(--color-white);
         }
 
-        @media (max-width: 900px) {
+        /* 1240px未満ではメニューが収まりきらず TEL・MAIL が画面の外に出ていたため、三本線に切り替える */
+        @media (max-width: 1239px) {
             header nav {
                 display: none !important;
             }
@@ -872,6 +879,19 @@
             .mid-cta-content {
                 flex-direction: column;
                 text-align: center;
+                gap: 2rem;
+            }
+
+            /* 中身の長さで広がって左右が切れていたため、画面幅に収めて折り返す（2026-12-28） */
+            .mid-cta-text {
+                width: 100%;
+                min-width: 0;
+            }
+
+            .mid-cta-text h3 {
+                font-size: clamp(1.2rem, 5.6vw, 1.5rem);
+                letter-spacing: 0.04em;
+                line-height: 1.6;
             }
 
             .mid-cta-buttons {
@@ -969,7 +989,7 @@
             gap: 0.4rem;
         }
         .activity-card li {
-            font-size: 0.85rem;
+            font-size: 0.9rem;
             color: var(--color-text);
             line-height: 1.7;
             padding-left: 1rem;
@@ -977,17 +997,17 @@
         }
         .activity-card li::before {
             content: '◆';
-            color: var(--color-accent);
+            color: var(--color-accent-dark);
             position: absolute;
             left: 0;
             top: 0.1rem;
-            font-size: 0.55rem;
+            font-size: 0.82rem;
         }
         .activities-note {
             max-width: 720px;
             margin: 3rem auto 0;
             text-align: center;
-            font-size: 0.88rem;
+            font-size: 0.9rem;
             line-height: 1.95;
             color: var(--color-text-light);
             background: var(--color-cream);
@@ -1010,7 +1030,7 @@
             font-size: 1.4rem;
             letter-spacing: 0.1em;
             margin-bottom: 1.2rem;
-            color: var(--color-accent-light);
+            color: var(--color-accent-on-dark);
         }
         .activities-why-lead {
             font-size: 0.95rem;
@@ -1035,7 +1055,7 @@
             font-family: var(--font-display);
             font-size: 0.9rem;
             letter-spacing: 0.2em;
-            color: var(--color-accent);
+            color: var(--color-accent-on-dark);
             margin-bottom: 0.4rem;
         }
         .activities-why-item h4 {
@@ -1046,7 +1066,7 @@
             margin-bottom: 0.6rem;
         }
         .activities-why-item p {
-            font-size: 0.82rem;
+            font-size: 0.9rem;
             line-height: 1.8;
             color: rgba(255, 255, 255, 0.85);
         }
@@ -1065,7 +1085,7 @@
             font-size: 0.95rem;
             line-height: 2;
             margin-bottom: 3rem;
-            font-weight: 300;
+            font-weight: 400;
         }
 
         .equipment-grid {
@@ -1117,8 +1137,8 @@
 
         .equipment-category {
             display: inline-block;
-            font-size: 0.65rem;
-            color: var(--color-accent);
+            font-size: 0.82rem;
+            color: var(--color-accent-dark);
             letter-spacing: 0.15em;
             padding: 4px 12px;
             border: 1px solid var(--color-accent);
@@ -1129,16 +1149,17 @@
             font-family: var(--font-display);
             font-size: 1.1rem;
             color: var(--color-primary);
-            letter-spacing: 0.08em;
+            letter-spacing: 0.03em;
+            line-break: strict;
             margin-bottom: 0.8rem;
             font-weight: 600;
         }
 
         .equipment-description {
-            font-size: 0.8rem;
+            font-size: 0.9rem;
             color: var(--color-text-light);
             line-height: 1.8;
-            font-weight: 300;
+            font-weight: 400;
         }
 
         @media (max-width: 1024px) {
@@ -1155,6 +1176,54 @@
             .equipment-card {
                 padding: 1.5rem 1rem;
             }
+        }
+
+        /* 緑のグラデーションの明るい側でも読めるように */
+        .activities-why-item .why-num,
+        .contact-phone .contact-label { color: #f6ddb0; }
+
+        /* 設備・入浴・食事の写真（2026-12-28 ケアマネ向けページにだけ載っていた写真を、
+           ご家族が見るこのページにも掲載） */
+        .equipment-card--photo { padding-top: 0; overflow: hidden; }
+        .equipment-photo {
+            margin: 0 -1.5rem 1.2rem;
+            aspect-ratio: 4 / 3;
+            overflow: hidden;
+            background: var(--color-cream-dark);
+        }
+        .equipment-photo img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .detail-photos {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 0.6rem;
+            margin: 1.2rem 0 0.8rem;
+        }
+        .detail-photos img {
+            display: block;
+            width: 100%;
+            height: auto;
+            aspect-ratio: 4 / 3;
+            object-fit: cover;
+            border-radius: var(--radius-small);
+            border: 1px solid var(--color-border);
+        }
+        .detail-photos__note {
+            font-size: 0.85rem;
+            color: var(--color-text-muted);
+            line-height: 1.7;
+        }
+        @media (max-width: 380px) {
+            .detail-card { min-width: 0; padding-left: 1.1rem; padding-right: 1.1rem; }
+            .activity-card { padding-left: 1rem; padding-right: 1rem; }
+            .activity-card h3 { font-size: 1rem; letter-spacing: 0; }
+        }
+        @media (max-width: 600px) {
+            .equipment-photo { margin-left: -1rem; margin-right: -1rem; }
         }
 
         /* 一日の流れ */
@@ -1222,7 +1291,7 @@
             width: 50px;
             height: 50px;
             background: var(--color-accent);
-            color: var(--color-white);
+            color: var(--color-text);
             display: flex;
             align-items: center;
             justify-content: center;
@@ -1243,8 +1312,8 @@
         .flow-time {
             display: inline-block;
             background: var(--color-accent);
-            color: #fff;
-            font-size: 0.75rem;
+            color: var(--color-text);
+            font-size: 0.82rem;
             padding: 2px 8px;
             border-radius: 4px;
             margin-right: 8px;
@@ -1320,7 +1389,7 @@
 
         .detail-list .label {
             color: var(--color-text-light);
-            font-size: 0.85rem;
+            font-size: 0.9rem;
             min-width: 100px;
             flex-shrink: 0;
         }
@@ -1336,7 +1405,7 @@
         }
 
         .detail-note {
-            font-size: 0.8rem;
+            font-size: 0.9rem;
             color: var(--color-text-light);
             padding-top: 0.5rem;
         }
@@ -1369,20 +1438,20 @@
         }
 
         .area-title {
-            font-size: 0.85rem;
+            font-size: 0.9rem;
             font-weight: 600;
             color: var(--color-primary);
             margin-bottom: 0.5rem;
         }
 
         .area-list {
-            font-size: 0.8rem;
+            font-size: 0.9rem;
             color: var(--color-text);
             line-height: 1.8;
         }
 
         .area-note {
-            font-size: 0.75rem;
+            font-size: 0.82rem;
             color: var(--color-text-light);
             margin-top: 0.5rem;
         }
@@ -1452,8 +1521,8 @@
             display: flex;
             align-items: center;
             gap: 0.5rem;
-            font-size: 0.85rem;
-            color: var(--color-accent);
+            font-size: 0.9rem;
+            color: var(--color-accent-on-dark);
         }
 
         .emergency-features svg {
@@ -1513,7 +1582,7 @@
 
         .pricing-simulation-subtitle {
             text-align: center;
-            font-size: 0.85rem;
+            font-size: 0.9rem;
             color: var(--color-text-light);
             margin-bottom: 2rem;
         }
@@ -1544,8 +1613,8 @@
             left: 50%;
             transform: translateX(-50%);
             background: var(--color-accent);
-            color: var(--color-white);
-            font-size: 0.7rem;
+            color: var(--color-text);
+            font-size: 0.82rem;
             padding: 4px 12px;
             border-radius: 0 0 8px 8px;
             font-weight: 500;
@@ -1561,7 +1630,7 @@
         }
 
         .simulation-card.popular .simulation-header {
-            padding-top: 1.5rem;
+            padding-top: 2.6rem; /* 上の「よくあるご利用」の札と文字が重ならない高さ */
         }
 
         .simulation-body {
@@ -1573,7 +1642,7 @@
         }
 
         .simulation-prefix {
-            font-size: 0.8rem;
+            font-size: 0.9rem;
             color: var(--color-text-light);
             display: block;
             margin-bottom: 0.3rem;
@@ -1592,14 +1661,14 @@
         }
 
         .simulation-breakdown {
-            font-size: 0.75rem;
+            font-size: 0.82rem;
             color: var(--color-text-light);
             line-height: 1.6;
         }
 
         .simulation-note {
             text-align: center;
-            font-size: 0.8rem;
+            font-size: 0.9rem;
             color: var(--color-text-light);
         }
 
@@ -1653,7 +1722,7 @@
         }
 
         .pricing-label {
-            color: var(--color-accent);
+            color: var(--color-accent-dark);
             font-size: 0.9rem;
             font-weight: 500;
             letter-spacing: 0.1em;
@@ -1680,7 +1749,7 @@
         }
 
         .pricing-detail {
-            font-size: 0.8rem;
+            font-size: 0.9rem;
             color: var(--color-text-light);
         }
 
@@ -1719,7 +1788,7 @@
 
         .pricing-table th {
             background: var(--color-primary);
-            color: var(--color-accent);
+            color: var(--color-accent-on-dark);
             font-weight: 500;
             font-size: 0.9rem;
             letter-spacing: 0.05em;
@@ -1741,7 +1810,7 @@
 
         .pricing-table-note {
             margin-top: 1rem;
-            font-size: 0.85rem;
+            font-size: 0.9rem;
             color: var(--color-text-light);
         }
 
@@ -1788,7 +1857,7 @@
         .pricing-addon-detail {
             width: 100%;
             margin-top: 0.5rem;
-            font-size: 0.8rem;
+            font-size: 0.9rem;
             color: var(--color-text-light);
         }
 
@@ -1797,7 +1866,7 @@
             padding: 1.5rem;
             background: var(--color-white);
             border-left: 2px solid var(--color-accent);
-            font-size: 0.85rem;
+            font-size: 0.9rem;
             color: var(--color-text-light);
         }
 
@@ -1850,7 +1919,7 @@
 
         .start-step-arrow {
             text-align: center;
-            color: var(--color-accent);
+            color: var(--color-accent-dark);
             font-size: 1.2rem;
             padding: 0.8rem 0;
         }
@@ -1861,7 +1930,7 @@
             padding: 1rem 1.5rem;
             background: var(--color-cream-dark);
             border-radius: var(--radius-small);
-            font-size: 0.85rem;
+            font-size: 0.9rem;
             color: var(--color-text-light);
         }
 
@@ -1897,7 +1966,7 @@
             width: 32px;
             height: 32px;
             background: var(--color-accent);
-            color: var(--color-white);
+            color: var(--color-text);
             border-radius: 50%;
             display: flex;
             align-items: center;
@@ -2009,7 +2078,7 @@
         }
 
         .facility-value a:hover {
-            color: var(--color-accent);
+            color: var(--color-accent-dark);
         }
 
         /* 地図 */
@@ -2054,7 +2123,7 @@
         .cta > .cta-content > p {
             margin-bottom: 3rem;
             opacity: 0.8;
-            font-weight: 300;
+            font-weight: 400;
         }
 
         .contact-methods {
@@ -2066,8 +2135,8 @@
         }
 
         .contact-label {
-            font-size: 0.85rem;
-            color: var(--color-accent);
+            font-size: 0.9rem;
+            color: var(--color-accent-on-dark);
             margin-bottom: 1rem;
             letter-spacing: 0.1em;
         }
@@ -2082,7 +2151,7 @@
             gap: 16px;
             background: transparent;
             border: 1px solid var(--color-accent);
-            color: var(--color-accent);
+            color: var(--color-accent-on-dark);
             padding: 20px 40px;
             font-size: 1.6rem;
             font-weight: 600;
@@ -2094,12 +2163,12 @@
 
         .cta-phone:hover {
             background: var(--color-accent);
-            color: var(--color-primary);
+            color: var(--color-text);
         }
 
         .cta-note {
             margin-top: 1rem;
-            font-size: 0.8rem;
+            font-size: 0.9rem;
             opacity: 0.7;
             letter-spacing: 0.1em;
         }
@@ -2123,14 +2192,14 @@
 
         .contact-divider span {
             padding: 1rem 0;
-            font-size: 0.8rem;
-            color: rgba(255, 255, 255, 0.5);
+            font-size: 0.9rem;
+            color: rgba(255, 255, 255, 0.88);
             letter-spacing: 0.1em;
         }
 
         /* お問い合わせフォーム（2026-12-11） */
         .form-hp { position: absolute !important; left: -9999px !important; width: 1px; height: 1px; overflow: hidden; }
-        .form-privacy { font-size: 0.8rem; line-height: 1.8; opacity: 0.85; margin: 0.5rem 0 0.8rem; }
+        .form-privacy { font-size: 0.9rem; line-height: 1.8; opacity: 0.85; margin: 0.5rem 0 0.8rem; }
         .form-agree { display: flex; gap: 0.5rem; align-items: center; font-size: 0.9rem; margin-bottom: 1.4rem; cursor: pointer; }
         .form-agree input { width: 1.1rem; height: 1.1rem; }
         .submit-btn:disabled { opacity: 0.6; cursor: wait; }
@@ -2161,7 +2230,7 @@
 
         .form-group label {
             display: block;
-            font-size: 0.85rem;
+            font-size: 0.9rem;
             color: rgba(255, 255, 255, 0.9);
             margin-bottom: 0.5rem;
             letter-spacing: 0.05em;
@@ -2170,8 +2239,8 @@
         .form-group .required,
         .form-agree .required {
             background: var(--color-accent);
-            color: var(--color-primary);
-            font-size: 0.65rem;
+            color: var(--color-text);
+            font-size: 0.82rem;
             padding: 2px 6px;
             margin-left: 0.5rem;
             letter-spacing: 0;
@@ -2192,7 +2261,7 @@
 
         .form-group input::placeholder,
         .form-group textarea::placeholder {
-            color: rgba(255, 255, 255, 0.4);
+            color: rgba(255, 255, 255, 0.75);
         }
 
         .form-group input:focus,
@@ -2221,7 +2290,7 @@
             width: 100%;
             padding: 1rem;
             background: var(--color-accent);
-            color: var(--color-primary);
+            color: var(--color-text);
             border: none;
             font-family: var(--font-display);
             font-size: 1rem;
@@ -2237,8 +2306,8 @@
 
         .form-note {
             margin-top: 1rem;
-            font-size: 0.75rem;
-            color: rgba(255, 255, 255, 0.5);
+            font-size: 0.82rem;
+            color: rgba(255, 255, 255, 0.88);
             text-align: center;
         }
 
@@ -2273,10 +2342,10 @@
         }
 
         .footer-info p {
-            font-size: 0.85rem;
+            font-size: 0.9rem;
             opacity: 0.7;
             margin-bottom: 0.5rem;
-            font-weight: 300;
+            font-weight: 400;
         }
 
         .footer-info a {
@@ -2292,21 +2361,21 @@
         }
 
         .footer-nav a {
-            color: rgba(255, 255, 255, 0.6);
+            color: rgba(255, 255, 255, 0.88);
             text-decoration: none;
-            font-size: 0.85rem;
+            font-size: 0.9rem;
             letter-spacing: 0.1em;
             transition: var(--transition);
         }
 
         .footer-nav a:hover {
-            color: var(--color-accent);
+            color: var(--color-accent-on-dark);
         }
 
         .footer-bottom {
             text-align: center;
-            font-size: 0.75rem;
-            opacity: 0.5;
+            font-size: 0.82rem;
+            opacity: 0.85;
             letter-spacing: 0.1em;
         }
 
@@ -2358,7 +2427,7 @@
             display: inline-block;
             background: var(--color-primary);
             color: var(--color-white);
-            font-size: 0.7rem;
+            font-size: 0.82rem;
             padding: 4px 12px;
             border-radius: 20px;
             margin-bottom: 0.8rem;
@@ -2374,7 +2443,7 @@
         }
 
         .staff-message {
-            font-size: 0.85rem;
+            font-size: 0.9rem;
             color: var(--color-text-light);
             line-height: 1.8;
         }
@@ -2456,7 +2525,7 @@
         }
 
         .testimonial-relation {
-            font-size: 0.8rem;
+            font-size: 0.9rem;
             color: var(--color-text-light);
         }
 
@@ -2470,8 +2539,8 @@
             top: 1rem;
             right: 1rem;
             background: var(--color-accent);
-            color: var(--color-white);
-            font-size: 0.7rem;
+            color: var(--color-text);
+            font-size: 0.82rem;
             padding: 4px 12px;
             border-radius: 12px;
             font-weight: 500;
@@ -2495,7 +2564,7 @@
         .result-label {
             background: var(--color-primary);
             color: var(--color-white);
-            font-size: 0.7rem;
+            font-size: 0.82rem;
             padding: 3px 8px;
             border-radius: 3px;
             font-weight: 500;
@@ -2503,7 +2572,7 @@
         }
 
         .result-text {
-            font-size: 0.85rem;
+            font-size: 0.9rem;
             color: var(--color-primary);
             font-weight: 500;
         }
@@ -2531,7 +2600,7 @@
 
         .hero-btn-primary {
             background: var(--color-accent);
-            color: var(--color-primary);
+            color: var(--color-text);
             border: 2px solid var(--color-accent);
         }
 
@@ -2560,7 +2629,7 @@
             flex-shrink: 0;
             background: #fff;
             color: var(--color-primary);
-            font-size: 0.7rem;
+            font-size: 0.82rem;
             font-weight: 600;
             padding: 3px 8px;
             border-radius: 3px;
@@ -2572,7 +2641,7 @@
             justify-content: center;
             gap: 2rem;
             margin-top: 2rem;
-            font-size: 0.85rem;
+            font-size: 0.9rem;
             color: rgba(255, 255, 255, 0.8);
         }
 
@@ -2710,7 +2779,7 @@
         }
 
         .mobile-nav-close:hover {
-            color: var(--color-accent);
+            color: var(--color-accent-on-dark);
         }
 
         .mobile-nav-links {
@@ -2731,7 +2800,7 @@
         }
 
         .mobile-nav-links li a:hover {
-            color: var(--color-accent);
+            color: var(--color-accent-on-dark);
             background: rgba(255, 255, 255, 0.05);
             padding-left: 2rem;
         }
@@ -2746,7 +2815,7 @@
             align-items: center;
             justify-content: center;
             gap: 8px;
-            color: var(--color-accent);
+            color: var(--color-accent-on-dark);
             text-decoration: none;
             font-size: 1.1rem;
             font-weight: 500;
@@ -2766,7 +2835,7 @@
         }
 
         .nav-mobile-link:hover {
-            color: var(--color-accent);
+            color: var(--color-accent-on-dark);
         }
 
         .nav-mobile-actions {
@@ -2784,14 +2853,14 @@
             background: none;
             border: none;
             cursor: pointer;
-            color: rgba(255, 255, 255, 0.7);
+            color: rgba(255, 255, 255, 0.92);
             font-size: 1.8rem;
             line-height: 1;
             transition: var(--transition);
         }
 
         .nav-mobile-close:hover {
-            color: var(--color-accent);
+            color: var(--color-accent-on-dark);
         }
 
         /* レスポンシブ */
@@ -2813,7 +2882,11 @@
 
         @media (max-width: 640px) {
             .features-grid {
-                grid-template-columns: 1fr;
+                grid-template-columns: minmax(0, 1fr);
+            }
+
+            .feature-card {
+                padding: 2.4rem 1.2rem;
             }
 
             /* バグ修正: repeat(3) はスマホで横にはみ出るため repeat(2) に */
@@ -2905,7 +2978,7 @@
             .hero-benefits {
                 flex-wrap: wrap;
                 gap: 0.8rem;
-                font-size: 0.82rem;
+                font-size: 0.9rem;
                 letter-spacing: 0;
             }
 
@@ -2927,7 +3000,7 @@
             }
 
             .section-en {
-                font-size: 0.68rem;
+                font-size: 0.82rem;
                 letter-spacing: 0.1em;
             }
 
@@ -2955,7 +3028,7 @@
                 transform: none;
                 width: 40px;
                 height: 40px;
-                font-size: 0.8rem;
+                font-size: 0.9rem;
             }
 
             .pricing-cards {
@@ -2973,7 +3046,7 @@
             .pricing-table th,
             .pricing-table td {
                 padding: 0.8rem 0.5rem;
-                font-size: 0.85rem;
+                font-size: 0.9rem;
             }
 
             .facility-row {
@@ -3037,7 +3110,7 @@
 
             /* 料金表：スマホでは横スクロール可能に */
             .pricing-table {
-                font-size: 0.85rem;
+                font-size: 0.9rem;
             }
 
             .pricing-table-wrap {
@@ -3055,7 +3128,7 @@
             /* 施設情報テーブル */
             .facility-label,
             .facility-value {
-                font-size: 0.85rem;
+                font-size: 0.9rem;
                 padding: 0.8rem 0.75rem;
             }
 
@@ -3117,7 +3190,7 @@
             transform-origin: center;
             pointer-events: none;
         }
-        @media (max-width: 900px) {
+        @media (max-width: 1239px) {
             .hbm-trigger { display: flex; }
         }
         /* 開いている時はバーをXに変形 */
@@ -3184,9 +3257,11 @@
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            width: 36px;
-            height: 36px;
-            color: rgba(255, 255, 255, 0.85);
+            width: 44px;
+            height: 44px;
+            color: var(--color-white);
+            background: transparent; /* 指定がないと灰色のボタンになり、白い×が見えなかった */
+            border: none;
             cursor: pointer;
             border-radius: 4px;
             font-size: 1.4rem;
@@ -3215,7 +3290,7 @@
             -webkit-tap-highlight-color: transparent;
         }
         .hbm-links li a:hover {
-            color: var(--color-accent);
+            color: var(--color-accent-on-dark);
             background: rgba(255, 255, 255, 0.05);
         }
         .hbm-footer {
@@ -3227,7 +3302,7 @@
             align-items: center;
             justify-content: center;
             gap: 8px;
-            color: var(--color-accent);
+            color: var(--color-accent-on-dark);
             text-decoration: none;
             font-size: 1.1rem;
             font-weight: 500;
@@ -3270,7 +3345,7 @@
                     </g>
                     <!-- テキスト -->
                     <text x="70" y="32" font-family="'Noto Sans JP', sans-serif" font-size="22" font-weight="600" fill="#ffffff" letter-spacing="0.08em">ハーベスト</text>
-                    <text x="70" y="48" font-family="'Noto Sans JP', sans-serif" font-size="8" fill="#e8a45c" letter-spacing="0.08em">マッサージリハビリ重視型デイサービス</text>
+                    <text x="70" y="48" font-family="'Noto Sans JP', sans-serif" font-size="10.5" fill="#ecc98c" letter-spacing="0.02em">マッサージリハビリ重視型デイサービス</text>
                 </svg>
             </a>
             <nav>
@@ -3737,58 +3812,37 @@
                 お一人おひとりのお身体の状態に合わせた最適な機能訓練をご提供いたします。
             </p>
             <div class="equipment-grid">
-                <div class="equipment-card">
-                    <div class="equipment-icon">
-                        <svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
-                            <g stroke="#e8a45c" fill="none" stroke-width="1.5" stroke-linecap="round">
-                                <rect x="12" y="20" width="40" height="28" rx="4"/>
-                                <circle cx="24" cy="34" r="6"/>
-                                <circle cx="40" cy="34" r="6"/>
-                                <path d="M24 28 L24 40 M20 34 L28 34"/>
-                                <path d="M40 28 L40 40 M36 34 L44 34"/>
-                                <path d="M12 48 L8 56 M52 48 L56 56"/>
-                            </g>
-                        </svg>
+                <div class="equipment-card equipment-card--photo">
+                    <div class="equipment-photo">
+                        <img style="object-position:50% 62%" src="images/rehab/equipment-interferential.jpg" srcset="images/rehab/equipment-interferential-sm.jpg 360w, images/rehab/equipment-interferential.jpg 1200w" sizes="(max-width: 600px) 85vw, (max-width: 1024px) 45vw, 260px" width="1200" height="1600" alt="電気刺激を用いた機能訓練機器の本体" loading="lazy" decoding="async">
                     </div>
                     <span class="equipment-category">機能訓練補助機器</span>
                     <h4 class="equipment-name">電気刺激を用いた機能訓練機器</h4>
                     <p class="equipment-description">2つの異なる周波数の電流を交差させ、深部の筋肉まで刺激。血行促進・筋肉の緊張緩和・痛みの軽減に効果的です。</p>
                 </div>
-                <div class="equipment-card">
-                    <div class="equipment-icon">
-                        <svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
-                            <g stroke="#e8a45c" fill="none" stroke-width="1.5" stroke-linecap="round">
-                                <rect x="16" y="18" width="32" height="24" rx="3"/>
-                                <circle cx="26" cy="30" r="4"/>
-                                <circle cx="38" cy="30" r="4"/>
-                                <path d="M26 26 L26 34"/>
-                                <path d="M38 26 L38 34"/>
-                                <path d="M20 42 L20 52 M44 42 L44 52"/>
-                                <path d="M16 52 L24 52 M40 52 L48 52"/>
-                                <circle cx="26" cy="30" r="1" fill="#e8a45c"/>
-                                <circle cx="38" cy="30" r="1" fill="#e8a45c"/>
-                            </g>
-                        </svg>
+                <div class="equipment-card equipment-card--photo">
+                    <div class="equipment-photo">
+                        <img style="object-position:50% 22%" src="images/rehab/equipment-lowfreq.jpg" srcset="images/rehab/equipment-lowfreq-sm.jpg 360w, images/rehab/equipment-lowfreq.jpg 1200w" sizes="(max-width: 600px) 85vw, (max-width: 1024px) 45vw, 260px" width="1200" height="1600" alt="経穴（ツボ）刺激の機能訓練に使う機器の本体" loading="lazy" decoding="async">
                     </div>
                     <span class="equipment-category">機能訓練補助機器</span>
                     <h4 class="equipment-name">経穴（ツボ）刺激を用いた機能訓練</h4>
                     <p class="equipment-description">経穴（ツボ）への電気刺激を活用した機能訓練アプローチ。筋緊張の緩和・血流改善を促し、慢性的なコリや不快感の軽減にアプローチします。</p>
                 </div>
-                <div class="equipment-card">
-                    <div class="equipment-icon">
-                        <svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
-                            <g stroke="#e8a45c" fill="none" stroke-width="1.5" stroke-linecap="round">
-                                <ellipse cx="32" cy="24" rx="16" ry="8"/>
-                                <path d="M16 24 L16 44 Q16 52 32 52 Q48 52 48 44 L48 24"/>
-                                <path d="M20 28 L20 40 Q20 46 32 46 Q44 46 44 40 L44 28" stroke-dasharray="2 2"/>
-                                <path d="M32 8 L32 16"/>
-                                <path d="M28 10 L32 8 L36 10"/>
-                            </g>
-                        </svg>
+                <div class="equipment-card equipment-card--photo">
+                    <div class="equipment-photo">
+                        <img style="object-position:50% 40%" src="images/rehab/rehab-3.jpg" srcset="images/rehab/rehab-3-sm.jpg 360w, images/rehab/rehab-3.jpg 1200w" sizes="(max-width: 600px) 85vw, (max-width: 1024px) 45vw, 260px" width="1200" height="1600" alt="ドクターメドマーの、空気圧で足全体を包むブーツ" loading="lazy" decoding="async">
                     </div>
                     <span class="equipment-category">圧迫療法</span>
                     <h4 class="equipment-name">ドクターメドマー</h4>
                     <p class="equipment-description">足全体を空気圧でマッサージ。血液やリンパの流れを促進し、むくみの改善・疲労回復・血行促進に効果的です。</p>
+                </div>
+                <div class="equipment-card equipment-card--photo">
+                    <div class="equipment-photo">
+                        <img style="object-position:50% 52%" src="images/rehab/rehab-4.jpg" srcset="images/rehab/rehab-4-sm.jpg 360w, images/rehab/rehab-4.jpg 1200w" sizes="(max-width: 600px) 85vw, (max-width: 1024px) 45vw, 260px" width="1200" height="1600" alt="フットマッサージャーに両足をのせている様子" loading="lazy" decoding="async">
+                    </div>
+                    <span class="equipment-category">リラクゼーション</span>
+                    <h4 class="equipment-name">フットマッサージャー</h4>
+                    <p class="equipment-description">足裏から足全体を心地よくマッサージ。疲労回復・むくみ改善・リラックス効果で、心身ともにリフレッシュできます。</p>
                 </div>
                 <div class="equipment-card">
                     <div class="equipment-icon">
@@ -3850,23 +3904,6 @@
                     <div class="equipment-icon">
                         <svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
                             <g stroke="#e8a45c" fill="none" stroke-width="1.5" stroke-linecap="round">
-                                <path d="M16 20 Q16 12 32 12 Q48 12 48 20"/>
-                                <path d="M16 20 L16 48 Q16 52 20 52 L44 52 Q48 52 48 48 L48 20"/>
-                                <path d="M20 24 L44 24"/>
-                                <path d="M20 32 L44 32"/>
-                                <path d="M20 40 L44 40"/>
-                                <ellipse cx="32" cy="48" rx="8" ry="2"/>
-                            </g>
-                        </svg>
-                    </div>
-                    <span class="equipment-category">リラクゼーション</span>
-                    <h4 class="equipment-name">フットマッサージャー</h4>
-                    <p class="equipment-description">足裏から足全体を心地よくマッサージ。疲労回復・むくみ改善・リラックス効果で、心身ともにリフレッシュできます。</p>
-                </div>
-                <div class="equipment-card">
-                    <div class="equipment-icon">
-                        <svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
-                            <g stroke="#e8a45c" fill="none" stroke-width="1.5" stroke-linecap="round">
                                 <path d="M12 16 L12 52"/>
                                 <path d="M52 16 L52 52"/>
                                 <path d="M12 16 L52 16"/>
@@ -3890,7 +3927,7 @@
             <div class="mid-cta-content">
                 <div class="mid-cta-text">
                     <p class="mid-cta-label">まずはお気軽に</p>
-                    <h3>見学・1日体験を受け付けています</h3>
+                    <h3><span class="nw">見学・1日体験を</span><wbr><span class="nw">受け付けています</span></h3>
                     <p class="mid-cta-description">実際の雰囲気やサービス内容をご確認いただけます。ご見学は無料、送迎・昼食付きの1日体験は昼食代700円のみ頂戴します。</p>
                 </div>
                 <div class="mid-cta-buttons">
@@ -4059,6 +4096,12 @@
                         <li><span class="label">入浴回数</span><span class="value">週1〜2回<span class="nw">（ご希望に応じて）</span></span></li>
                         <li><span class="label">算定加算</span><span class="value">入浴介助加算（Ⅰ）</span></li>
                     </ul>
+                    <div class="detail-photos">
+                        <img style="object-position:50% 72%" src="images/bath/bath-2.jpg" srcset="images/bath/bath-2-sm.jpg 360w, images/bath/bath-2.jpg 1200w" sizes="(max-width: 768px) 42vw, 250px" width="1200" height="1600" alt="バスチェアを置いた浴室と浴槽" loading="lazy" decoding="async">
+                        <img src="images/bath/bath-4.jpg" srcset="images/bath/bath-4-sm.jpg 480w, images/bath/bath-4.jpg 1600w" sizes="(max-width: 768px) 42vw, 250px" width="1600" height="1200" alt="浴槽に渡したバスボードと取っ手" loading="lazy" decoding="async">
+                        <img style="object-position:50% 88%" src="images/bath/bath-1.jpg" srcset="images/bath/bath-1-sm.jpg 360w, images/bath/bath-1.jpg 1200w" sizes="(max-width: 768px) 42vw, 250px" width="1200" height="1600" alt="シャワーチェアと手すりのある洗い場" loading="lazy" decoding="async">
+                        <img style="object-position:50% 60%" src="images/bath/bath-3.jpg" srcset="images/bath/bath-3-sm.jpg 360w, images/bath/bath-3.jpg 1200w" sizes="(max-width: 768px) 42vw, 250px" width="1200" height="1600" alt="浴槽まわりの手すり" loading="lazy" decoding="async">
+                    </div>
                     <p class="detail-note">お体の状態に合わせて安全に入浴いただけます<br>必要な場合はスタッフ2名で対応</p>
                     <p class="detail-note">脳梗塞などで麻痺がある方も、職員2名でバスボードを使用して、湯船にゆっくり浸かっていただけます。<br>シャワーだけで済ませず、ご自宅のお風呂のように温まっていただけることを大切にしています。</p>
                 </div>
@@ -4084,6 +4127,15 @@
                         <li><span class="label">制限食対応</span><span class="value">糖尿病食・減塩食など</span></li>
                         <li><span class="label">形態</span><span class="value">刻み食・ソフト食対応可</span></li>
                     </ul>
+                    <div class="detail-photos">
+                        <img src="images/meal/meal-1.jpg" srcset="images/meal/meal-1-sm.jpg 480w, images/meal/meal-1.jpg 1600w" sizes="(max-width: 768px) 42vw, 250px" width="1600" height="1200" alt="煮魚・卵焼き・サラダなどのお食事" loading="lazy" decoding="async">
+                        <img src="images/meal/meal-2.jpg" srcset="images/meal/meal-2-sm.jpg 480w, images/meal/meal-2.jpg 1600w" sizes="(max-width: 768px) 42vw, 250px" width="1600" height="1200" alt="焼き魚・小鉢・みそ汁のお食事" loading="lazy" decoding="async">
+                        <img src="images/meal/meal-3.jpg" srcset="images/meal/meal-3-sm.jpg 480w, images/meal/meal-3.jpg 1478w" sizes="(max-width: 768px) 42vw, 250px" width="1478" height="1108" alt="鶏五目ご飯と冬瓜の煮物・素麺のお食事" loading="lazy" decoding="async">
+                        <img src="images/meal/meal-4.jpg" srcset="images/meal/meal-4-sm.jpg 480w, images/meal/meal-4.jpg 1600w" sizes="(max-width: 768px) 42vw, 250px" width="1600" height="1200" alt="煮魚と小鉢・みそ汁のお食事" loading="lazy" decoding="async">
+                        <img src="images/meal/meal-5.jpg" srcset="images/meal/meal-5-sm.jpg 480w, images/meal/meal-5.jpg 1478w" sizes="(max-width: 768px) 42vw, 250px" width="1478" height="1108" alt="焼き肉と茶碗蒸しのお食事" loading="lazy" decoding="async">
+                        <img src="images/meal/meal-7.jpg" srcset="images/meal/meal-7-sm.jpg 480w, images/meal/meal-7.jpg 756w" sizes="(max-width: 768px) 42vw, 250px" width="756" height="568" alt="ソフト食（おかゆ・ペースト状の副菜）の例" loading="lazy" decoding="async">
+                    </div>
+                    <p class="detail-photos__note">お食事の一例です。右下はソフト食です。</p>
                     <p class="detail-note">お体の状態に合わせた食事をご用意します</p>
                 </div>
 
@@ -4699,12 +4751,12 @@
 
                     <div style="margin-top:2rem;text-align:center;padding:1.5rem;background:rgba(255,255,255,0.1);border-radius:12px;">
                         <p class="contact-label">LINEでのお問い合わせ</p>
-                        <p style="color:rgba(255,255,255,0.7);margin-bottom:1rem;font-size:0.9rem;">友だち追加でお気軽にご相談いただけます</p>
+                        <p style="color:rgba(255,255,255,0.92);margin-bottom:1rem;font-size:0.9rem;">友だち追加でお気軽にご相談いただけます</p>
                         <a href="https://line.me/R/ti/p/@856izjct" target="_blank" rel="noopener noreferrer">
                             <img src="images/flyer/qr-line-dayservice.svg" alt="LINE友だち追加QRコード" style="border-radius:8px;background:#fff;padding:8px;" width="160">
                         </a>
                         <p style="margin-top:1rem;">
-                            <a href="https://line.me/R/ti/p/@856izjct" target="_blank" rel="noopener noreferrer" style="display:inline-block;background:#06C755;color:#fff;padding:12px 24px;border-radius:8px;text-decoration:none;font-weight:bold;">友だち追加</a>
+                            <a href="https://line.me/R/ti/p/@856izjct" target="_blank" rel="noopener noreferrer" style="display:inline-block;background:#05803a;color:#fff;padding:12px 24px;border-radius:8px;text-decoration:none;font-weight:bold;">友だち追加</a>
                         </p>
                     </div>
                 </div>
@@ -4810,7 +4862,7 @@
                                 <path d="M0 8 Q8 12 12 20" fill="none" stroke="#e8a45c" stroke-width="1" stroke-linecap="round"/>
                             </g>
                             <text x="70" y="32" font-family="'Noto Sans JP', sans-serif" font-size="22" font-weight="600" fill="#ffffff" letter-spacing="0.08em">ハーベスト</text>
-                            <text x="70" y="48" font-family="'Noto Sans JP', sans-serif" font-size="8" fill="#e8a45c" letter-spacing="0.08em">マッサージリハビリ重視型デイサービス</text>
+                            <text x="70" y="48" font-family="'Noto Sans JP', sans-serif" font-size="10.5" fill="#ecc98c" letter-spacing="0.02em">マッサージリハビリ重視型デイサービス</text>
                         </svg>
                     </div>
                     <p>〒891-0113 鹿児島県鹿児島市東谷山2丁目40番15号</p>

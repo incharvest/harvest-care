@@ -46,7 +46,7 @@
 .btn-primary {
   background-color: var(--color-accent);
   border-color: var(--color-accent);
-  color: var(--color-primary);
+  color: #2a2420;
 }
 
 .btn-primary:hover {
@@ -67,7 +67,7 @@
 .btn-secondary {
   background-color: transparent;
   border-color: var(--color-accent);
-  color: var(--color-accent);
+  color: var(--color-accent-text);
 }
 
 .btn-secondary:hover {
@@ -212,7 +212,7 @@
   padding: 0;
   background: none;
   border: none;
-  color: var(--color-accent);
+  color: var(--color-accent-text);
   font-weight: var(--font-weight-regular);
   letter-spacing: var(--letter-spacing-normal);
   position: relative;
