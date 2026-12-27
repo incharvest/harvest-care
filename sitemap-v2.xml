@@ -1,18 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!--
-  このファイルは sitemap.xml と中身が同じです。消さないでください。
+  sitemap.xml の予備です。中身（URLと更新日）は sitemap.xml と同じに保ってください。
 
-  2026-07-21、Search Console で sitemap.xml の処理が止まった（スタックした）ため、
-  別名で登録し直す回避策として作られました（287861e）。
-  Search Console に登録されたままの可能性が高く、消すと「取得できませんでした」の
-  エラーが出ます。
+  2026-07-21、Search Console で sitemap.xml が処理待ちのまま止まったため作られました。
+  2026-12-27 に確認したところ、sitemap.xml は5か月間処理待ちのままで、
+  このファイルは未登録でした。同日、両方を Search Console に送信しました。
 
-  2026-12-26、robots.txt からは外しました（同じURLを二重に申告していたため）。
-  Google に知らせるのは sitemap.xml だけです。
-  このファイルを消してよいのは、Search Console の「サイトマップ」画面から
-  sitemap-v2.xml の登録を削除したあとです。
-
-  中身は sitemap.xml と同じに保つこと（片方だけ古いと Google が混乱します）。
+  sitemap.xml が「成功しました」になったら、Search Console で sitemap-v2.xml の
+  登録を削除したうえで、このファイルを消して構いません。
 -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
